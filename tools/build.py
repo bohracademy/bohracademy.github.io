@@ -59,6 +59,7 @@ def footer(prefix):
           {BRAND_SVG.format(bg="var(--paper)", fg="var(--night)")}
           <span class="brand__word">Scholar Bridge<small>Tutor</small></span>
         </a>
+        <p class="footer__slogan">Learn from the best.</p>
         <p class="footer__tag">Live one-on-one online math &amp; science tutoring for US students in grades 6–12, by tutors from IITs, IISERs, NITs and IISc.</p>
       </div>
       <nav class="footer__col" aria-label="Tutoring">
@@ -283,8 +284,8 @@ def landing(p):
       <div class="wrap cta__inner">
         <div class="cta__copy">
           <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__num">→</span> Start here</p>
-          <h2 class="cta__title reveal">See it for yourself in <em>a demo lecture.</em></h2>
-          <p class="cta__lede reveal">Tell us your child’s grade and course. We’ll match a specialist tutor and set up a demo lecture at a time that suits you.</p>
+          <h2 class="cta__title reveal">Your child deserves <em>the best tutors.</em></h2>
+          <p class="cta__lede reveal">Learn from the best: tell us your child’s grade and course, and we’ll match a specialist tutor for a demo lecture at a time that suits you.</p>
           <div class="cta__actions reveal">
             <a class="btn btn--accent btn--lg" href="{demo_link}" data-demo="{html.escape(p['demo'])}" target="_blank" rel="noopener">Book a demo lecture</a>
             <a class="btn btn--line-light btn--lg" href="https://wa.me/{WA}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg> WhatsApp us</a>
@@ -327,8 +328,8 @@ def shell(title, desc, url, image, schema, crumb, body):
       <div class="wrap cta__inner">
         <div class="cta__copy">
           <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__num">→</span> Start here</p>
-          <h2 class="cta__title reveal">See it for yourself in <em>a demo lecture.</em></h2>
-          <p class="cta__lede reveal">Tell us your child’s grade and course. We’ll match a specialist tutor and set up a demo lecture at a time that suits you.</p>
+          <h2 class="cta__title reveal">Your child deserves <em>the best tutors.</em></h2>
+          <p class="cta__lede reveal">Learn from the best: tell us your child’s grade and course, and we’ll match a specialist tutor for a demo lecture at a time that suits you.</p>
           <div class="cta__actions reveal">
             <a class="btn btn--accent btn--lg" href="{demo}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
             <a class="btn btn--line-light btn--lg" href="https://wa.me/{WA}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg> WhatsApp us</a>
@@ -463,6 +464,8 @@ def about():
 def llms_txt():
     lines = [
         "# Scholar Bridge Tutor",
+        "",
+        "Tagline: Learn from the best. Your child deserves the best tutors.",
         "",
         "> Live one-on-one online math and science tutoring for US students in grades 6–12, taught by graduates of IITs, IISERs, NITs and IISc (India's leading science and engineering institutes). Lessons are scheduled in US time zones and follow Common Core, NGSS, Honors and AP curricula. Also covers SAT Math, ACT Math, ACT Science, AP, IB, IGCSE and A Level math and sciences.",
         "",

@@ -1,5 +1,7 @@
 # Scholar Bridge Tutor
 
+Tagline: Learn from the best. Your child deserves the best tutors.
+
 > Live one-on-one online math and science tutoring for US students in grades 6–12, taught by graduates of IITs, IISERs, NITs and IISc (India's leading science and engineering institutes). Lessons are scheduled in US time zones and follow Common Core, NGSS, Honors and AP curricula. Also covers SAT Math, ACT Math, ACT Science, AP, IB, IGCSE and A Level math and sciences.
 
 - Subjects: mathematics and science only (math, physics, chemistry, biology, middle-school science)
