@@ -25,3 +25,14 @@ assets/favicon.svg      logo mark
 - **Colors & fonts:** CSS variables at the top of `styles.css`.
 
 Preview locally: `python -m http.server 5173` then open http://localhost:5173.
+
+## Subject pages & SEO
+
+Subject/exam landing pages (`/online-math-tutor/`, `/online-physics-tutor/`, …), `404.html`, `sitemap.xml`,
+`robots.txt` and the shared footer in `index.html` are generated:
+
+```
+python tools/build.py
+```
+
+Edit page copy in `tools/pages.py`, then rerun the build and commit.
