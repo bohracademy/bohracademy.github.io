@@ -13,7 +13,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from pages import PAGES  # noqa: E402
+from pages import PAGES, GUIDE, ABOUT  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://scholarbridgetutors.github.io"
@@ -50,7 +50,8 @@ WA_SYMBOL = WA_SYMBOL[WA_SYMBOL.index('  <svg width="0" height="0"'):WA_SYMBOL.i
 
 def footer(prefix):
     """Shared footer. prefix is '' on the home page and '/' elsewhere."""
-    tutoring = "\n".join(f'        <a href="/{p["slug"]}/">{html.escape(p["nav"])}</a>' for p in PAGES)
+    tutoring = "\n".join(f'        <a href="/{p["slug"]}/">{html.escape(p["nav"])}</a>' for p in PAGES if p.get("group") != "more")
+    resources = "\n".join(f'        <a href="/{p["slug"]}/">{html.escape(p["nav"])}</a>' for p in [x for x in PAGES if x.get("group") == "more"] + [GUIDE, ABOUT])
     return f"""  <footer class="footer">
     <div class="wrap footer__grid">
       <div>
@@ -64,12 +65,9 @@ def footer(prefix):
         <p>Tutoring</p>
 {tutoring}
       </nav>
-      <nav class="footer__col" aria-label="Explore">
-        <p>Explore</p>
-        <a href="{prefix}#approach">Approach</a>
-        <a href="{prefix}#subjects">Subjects</a>
-        <a href="{prefix}#exams">Exams</a>
-        <a href="{prefix}#tutors">Tutors</a>
+      <nav class="footer__col" aria-label="Resources">
+        <p>Resources</p>
+{resources}
         <a href="{prefix}#faq">FAQ</a>
       </nav>
       <div class="footer__col">
@@ -151,7 +149,8 @@ def landing(p):
     url = f"{SITE}/{p['slug']}/"
     title = p["title"]
     h1_text = strip_tags(p["h1"])
-    demo_link = wa(f"Hi Scholar Bridge Tutor! I’d like to book a demo lecture ({p['demo']}).")
+    demo_link = wa("Hi Scholar Bridge Tutor! I’d like to book a demo lecture" + (f" ({p['demo']})." if p["demo"] else "."))
+    how = p.get("how") or f"How we teach <em>{html.escape(p['nav'].replace('Online ', '').replace(' tutor', '').strip())}.</em>"
     schema = {
         "@context": "https://schema.org",
         "@graph": [
@@ -233,7 +232,7 @@ def landing(p):
       <div class="wrap">
         <header class="section-head">
           <p class="eyebrow reveal"><span class="eyebrow__num">01</span> Our approach</p>
-          <h2 class="h2 reveal">How we teach <em>{html.escape(p['nav'].replace('Online ', '').replace(' tutor', '').strip())}.</em></h2>
+          <h2 class="h2 reveal">{how}</h2>
         </header>
         <div class="prose reveal">
 {intro}
@@ -312,6 +311,178 @@ def landing(p):
 """
 
 
+def shell(title, desc, url, image, schema, crumb, body):
+    """Simple page: header, breadcrumb hero area, body, CTA, footer."""
+    demo = wa("Hi Scholar Bridge Tutor! I’d like to book a demo lecture.")
+    return f"""{head(title, desc, url, image, schema)}
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+{header()}
+
+  <main id="main">
+{body}
+
+    <section class="cta" id="contact">
+      <div class="wrap cta__inner">
+        <div class="cta__copy">
+          <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__num">→</span> Start here</p>
+          <h2 class="cta__title reveal">See it for yourself in <em>a demo lecture.</em></h2>
+          <p class="cta__lede reveal">Tell us your child’s grade and course. We’ll match a specialist tutor and set up a demo lecture at a time that suits you.</p>
+          <div class="cta__actions reveal">
+            <a class="btn btn--accent btn--lg" href="{demo}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
+            <a class="btn btn--line-light btn--lg" href="https://wa.me/{WA}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg> WhatsApp us</a>
+          </div>
+        </div>
+        <figure class="arch arch--cta reveal">
+          <img src="{img('photo-1758521541657-fd70465a5c54', 900)}" alt="A smiling student waving during an online class" loading="lazy" width="900" height="1125">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+{footer('/')}
+
+  <a class="wa-float" href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+    <span>Chat with us</span>
+  </a>
+
+{WA_SYMBOL}
+  <script src="/assets/js/main.js?v={V}" defer></script>
+</body>
+</html>
+"""
+
+
+def crumbs_html(name):
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(name)}</span></nav>'
+
+
+def breadcrumb_schema(name, url):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": name, "item": url}]}
+
+
+def guide():
+    g = GUIDE
+    url = f"{SITE}/{g['slug']}/"
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": g["h1"], "description": g["desc"], "url": url, "mainEntityOfPage": url,
+         "image": img(g["img"], 1200, 630), "datePublished": TODAY, "dateModified": TODAY,
+         "author": ORG_REF, "publisher": ORG_REF, "inLanguage": "en-US"},
+        breadcrumb_schema(g["nav"], url),
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]},
+    ]}
+    secs = "\n".join(f"""          <h2>{html.escape(h)}</h2>
+          <p>{html.escape(t)}</p>""" for h, t in g["sections"])
+    faq = "\n".join(f"""          <details class="reveal"{' open' if i == 0 else ''}>
+            <summary>{html.escape(q)}</summary>
+            <p>{html.escape(a)}</p>
+          </details>""" for i, (q, a) in enumerate(g["faq"]))
+    body = f"""    <article>
+      <header class="lp-hero">
+        <div class="wrap article__head">
+          {crumbs_html(g['nav'])}
+          <p class="eyebrow"><span class="eyebrow__num">§</span> Parent guide</p>
+          <h1 class="display">{html.escape(g['h1'])}</h1>
+          <p class="lede">{html.escape(g['lede'])}</p>
+        </div>
+      </header>
+      <div class="wrap">
+        <figure class="frame article__img"><img src="{img(g['img'], 1400, 700)}" alt="{html.escape(g['img_alt'])}" width="1400" height="700" fetchpriority="high"></figure>
+        <div class="article__body prose">
+{secs}
+          <h2>How Scholar Bridge approaches it</h2>
+          <p>We built Scholar Bridge around this checklist: subject-specialist tutors who graduated from IIT, IISc, IISER and NIT; live one-on-one lessons worked by hand on iPad; teaching that follows your child’s own US curriculum; short updates for parents; scheduling in your US time zone; and a demo lecture before you commit. See our <a class="link-under" href="/online-math-tutor/">online math tutoring</a> and <a class="link-under" href="/online-science-tutor/">online science tutoring</a>.</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="section faq">
+      <div class="wrap faq__grid">
+        <header class="section-head section-head--stack">
+          <p class="eyebrow reveal"><span class="eyebrow__num">?</span> Questions</p>
+          <h2 class="h2 reveal">Common <em>questions.</em></h2>
+        </header>
+        <div class="accordion">
+{faq}
+        </div>
+      </div>
+    </section>"""
+    return shell(g["title"], g["desc"], url, img(g["img"], 1200, 630), schema, g["nav"], body)
+
+
+def about():
+    a = ABOUT
+    url = f"{SITE}/{a['slug']}/"
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "AboutPage", "url": url, "name": a["title"], "description": a["desc"], "about": ORG_REF},
+        breadcrumb_schema(a["nav"], url)]}
+    links = "\n".join(f'          <a href="/{p["slug"]}/">{html.escape(p["nav"])}</a>' for p in PAGES)
+    body = f"""    <section class="lp-hero">
+      <div class="wrap article__head">
+        {crumbs_html(a['nav'])}
+        <p class="eyebrow"><span class="eyebrow__num">§</span> About us</p>
+        <h1 class="display">About <em>Scholar Bridge Tutor.</em></h1>
+        <p class="lede">An online academy that teaches mathematics and science, and nothing else, to students in grades 6–12 in the United States.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="article__body prose">
+          <h2>What we do</h2>
+          <p><strong>Scholar Bridge Tutor</strong> provides live, one-on-one online tutoring in <strong>math and science</strong> for <strong>US middle and high school students (grades 6–12)</strong>. Lessons take place over Zoom or Google Meet, with tutors working every problem by hand on an iPad, and are scheduled in the family’s US time zone.</p>
+          <h2>Who teaches</h2>
+          <p>Our tutors are graduates of <strong>India’s leading science and engineering institutes</strong>: the Indian Institutes of Technology (IIT), the Indian Institute of Science (IISc), the Indian Institutes of Science Education and Research (IISER) and the National Institutes of Technology (NIT). Each tutor teaches only the subject they studied in depth, is trained in US curricula, and passes a live demo lesson before teaching with us.</p>
+          <h2>What we teach</h2>
+          <p>Mathematics from pre-algebra to AP Calculus BC and AP Statistics; physical science, biology, chemistry and physics, including Honors and AP courses; the math and science sections of the SAT, ACT and PSAT; and IB, IGCSE and A Level math and sciences. Lessons follow Common Core, NGSS and AP course frameworks and the student’s own schoolwork.</p>
+          <h2>How to start</h2>
+          <p>Families begin with a <strong>demo lecture</strong>. Use the “Book a demo lecture” button on any page, or message us on WhatsApp at <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">+91 73630 25254</a>.</p>
+          <h2>Quick facts</h2>
+          <ul class="facts-list">
+            <li><span>Name</span>Scholar Bridge Tutor</li>
+            <li><span>Website</span>{SITE}</li>
+            <li><span>Subjects</span>Mathematics and science only</li>
+            <li><span>Grades</span>6–12 (middle and high school)</li>
+            <li><span>Students</span>United States (and international-curriculum families)</li>
+            <li><span>Format</span>Live, one-on-one, online</li>
+            <li><span>Tutors</span>Graduates of IIT, IISc, IISER and NIT</li>
+            <li><span>Contact</span>WhatsApp +91 73630 25254</li>
+          </ul>
+        </div>
+        <div class="related reveal" style="margin-top:48px">
+{links}
+        </div>
+      </div>
+    </section>"""
+    return shell(a["title"], a["desc"], url, img("photo-1758612214848-04e700d192ce", 1200, 630), schema, a["nav"], body)
+
+
+def llms_txt():
+    lines = [
+        "# Scholar Bridge Tutor",
+        "",
+        "> Live one-on-one online math and science tutoring for US students in grades 6–12, taught by graduates of IIT, IISc, IISER and NIT (India's leading science and engineering institutes). Lessons are scheduled in US time zones and follow Common Core, NGSS, Honors and AP curricula. Also covers SAT Math, ACT Math, ACT Science, AP, IB, IGCSE and A Level math and sciences.",
+        "",
+        "- Subjects: mathematics and science only (math, physics, chemistry, biology, middle-school science)",
+        "- Grades: 6–12 (middle and high school)",
+        "- Format: live, 1:1, online (Zoom / Google Meet), problems worked by hand on iPad",
+        "- Tutors: graduates of IIT, IISc, IISER and NIT; subject specialists trained in US curricula",
+        "- How to start: book a demo lecture on the website or message WhatsApp +91 73630 25254",
+        f"- Website: {SITE}/",
+        "",
+        "## Pages",
+        "",
+        f"- [Home]({SITE}/): overview, subjects by grade, exams, tutors, FAQ",
+        f"- [About]({SITE}/about/): who we are and quick facts",
+    ]
+    lines += [f"- [{p['nav']}]({SITE}/{p['slug']}/): {strip_tags(p['desc'])}" for p in PAGES]
+    lines += [f"- [{GUIDE['nav']}]({SITE}/{GUIDE['slug']}/): {GUIDE['desc']}"]
+    return "\n".join(lines) + "\n"
+
+
 def not_found():
     schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Page not found"}
     links = "\n".join(f'          <a href="/{o["slug"]}/">{html.escape(o["nav"])}</a>' for o in PAGES)
@@ -346,20 +517,45 @@ def main():
         out.write_text(landing(p), encoding="utf-8")
         print("wrote", out.relative_to(ROOT))
 
+    for page, fn in ((GUIDE, guide), (ABOUT, about)):
+        out = ROOT / page["slug"] / "index.html"
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(fn(), encoding="utf-8")
+        print("wrote", out.relative_to(ROOT))
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
+    (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
 
-    urls = [(f"{SITE}/", "1.0")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES]
+    urls = [(f"{SITE}/", "1.0")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES] + [(f"{SITE}/{GUIDE['slug']}/", "0.7"), (f"{SITE}/{ABOUT['slug']}/", "0.6")]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap += [f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for u, pr in urls]
     sitemap.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot", "DuckDuckBot"]
+    robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
+    robots += f"User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n"
+    (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
+    (ROOT / "urls.txt").write_text("\n".join(u for u, _ in urls) + "\n", encoding="utf-8")
 
     idx = ROOT / "index.html"
     s = idx.read_text(encoding="utf-8")
     start, end = "<!-- FOOTER:START -->", "<!-- FOOTER:END -->"
     a, b = s.index(start) + len(start), s.index(end)
     s = s[:a] + "\n" + footer("") + "\n  " + s[b:]
+    # Explore links under Subjects
+    es, ee = "<!-- EXPLORE:START -->", "<!-- EXPLORE:END -->"
+    links = " ".join(f'<a class="link-under" href="/{p["slug"]}/">{html.escape(p["nav"])}</a>' for p in PAGES)
+    s = s[:s.index(es) + len(es)] + f'\n        <nav class="explore reveal" aria-label="Tutoring by subject"><span>Explore</span> {links}</nav>\n        ' + s[s.index(ee):]
+    # JSON-LD: services list + FAQ rebuilt from the page itself
+    m = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', s, re.S)
+    data = json.loads(m.group(2))
+    faq_html = s[s.index("<!-- FAQ -->"):s.index("<!-- CTA -->")]
+    qa = re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", faq_html, re.S)
+    for node in data["@graph"]:
+        if node["@type"] == "FAQPage":
+            node["mainEntity"] = [{"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in qa]
+        if node["@type"] == "EducationalOrganization":
+            node["hasOfferCatalog"]["itemListElement"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["nav"], "url": f"{SITE}/{p['slug']}/"}} for p in PAGES]
+    s = s[:m.start(2)] + "\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n  " + s[m.end(2):]
     s = re.sub(r'/assets/css/styles\.css(\?v=\w+)?"', f'/assets/css/styles.css?v={V}"', s)
     s = re.sub(r'/assets/js/main\.js(\?v=\w+)?"', f'/assets/js/main.js?v={V}"', s)
     idx.write_text(s, encoding="utf-8")
