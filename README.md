@@ -1,0 +1,27 @@
+# Scholar Bridge Tutor — website
+
+Static site (plain HTML/CSS/JS, no build step) for Scholar Bridge Tutor: live 1:1 math & science tutoring for US students in grades 6–12.
+
+```
+index.html              the page
+assets/css/styles.css   all styling
+assets/js/main.js       nav, mobile menu, grade tabs, scroll reveals
+assets/favicon.svg      logo mark
+```
+
+## Publish on GitHub Pages (organization site)
+
+1. In the organization, create a **public** repository named exactly `scholarbridgetutors.github.io`
+   (org: `scholarbridgetutors`).
+2. Upload these files to the repo root (or `git push` them to `main`).
+3. Repo **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)`**.
+4. The site goes live at https://scholarbridgetutors.github.io within a minute or two.
+
+## Editing
+
+- **WhatsApp number:** search `917363025254` in `index.html` (international format, no `+`).
+- **Copy:** every section is commented in `index.html` (HERO, APPROACH, SUBJECTS, TUTORS, FAQ, CTA).
+- **Photos:** hot-linked from Unsplash (free license, credit in footer). Swap any `images.unsplash.com/...` URL to change a photo.
+- **Colors & fonts:** CSS variables at the top of `styles.css`.
+
+Preview locally: `python -m http.server 5173` then open http://localhost:5173.
