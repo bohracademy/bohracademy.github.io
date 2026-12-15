@@ -59,7 +59,7 @@ def footer(prefix):
           {BRAND_SVG.format(bg="var(--paper)", fg="var(--night)")}
           <span class="brand__word">Scholar Bridge<small>Tutor</small></span>
         </a>
-        <p class="footer__tag">Live one-on-one online math &amp; science tutoring for US students in grades 6–12, by tutors from IIT, IISc, IISER and NIT.</p>
+        <p class="footer__tag">Live one-on-one online math &amp; science tutoring for US students in grades 6–12, by tutors from IITs, IISERs, NITs and IISc.</p>
       </div>
       <nav class="footer__col" aria-label="Tutoring">
         <p>Tutoring</p>
@@ -217,7 +217,7 @@ def landing(p):
           <dl class="facts reveal">
             <div><dt>6–12</dt><dd>Grades we teach</dd></div>
             <div><dt>1:1</dt><dd>Live online lessons</dd></div>
-            <div><dt>Top</dt><dd>IIT · IISc · IISER · NIT tutors</dd></div>
+            <div><dt>Top</dt><dd>IITs · IISERs · NITs · IISc</dd></div>
           </dl>
         </div>
         <div class="lp-hero__media reveal">
@@ -395,7 +395,7 @@ def guide():
         <div class="article__body prose">
 {secs}
           <h2>How Scholar Bridge approaches it</h2>
-          <p>We built Scholar Bridge around this checklist: subject-specialist tutors who graduated from IIT, IISc, IISER and NIT; live one-on-one lessons worked by hand on iPad; teaching that follows your child’s own US curriculum; short updates for parents; scheduling in your US time zone; and a demo lecture before you commit. See our <a class="link-under" href="/online-math-tutor/">online math tutoring</a> and <a class="link-under" href="/online-science-tutor/">online science tutoring</a>.</p>
+          <p>We built Scholar Bridge around this checklist: subject-specialist tutors who graduated from IITs, IISERs, NITs and IISc; live one-on-one lessons worked by hand on iPad; teaching that follows your child’s own US curriculum; short updates for parents; scheduling in your US time zone; and a demo lecture before you commit. See our <a class="link-under" href="/online-math-tutor/">online math tutoring</a> and <a class="link-under" href="/online-science-tutor/">online science tutoring</a>.</p>
         </div>
       </div>
     </article>
@@ -435,7 +435,7 @@ def about():
           <h2>What we do</h2>
           <p><strong>Scholar Bridge Tutor</strong> provides live, one-on-one online tutoring in <strong>math and science</strong> for <strong>US middle and high school students (grades 6–12)</strong>. Lessons take place over Zoom or Google Meet, with tutors working every problem by hand on an iPad, and are scheduled in the family’s US time zone.</p>
           <h2>Who teaches</h2>
-          <p>Our tutors are graduates of <strong>India’s leading science and engineering institutes</strong>: the Indian Institutes of Technology (IIT), the Indian Institute of Science (IISc), the Indian Institutes of Science Education and Research (IISER) and the National Institutes of Technology (NIT). Each tutor teaches only the subject they studied in depth, is trained in US curricula, and passes a live demo lesson before teaching with us.</p>
+          <p>Our tutors are graduates of <strong>India’s leading science and engineering institutes</strong>: Indian Institutes of Technology (IITs), Indian Institutes of Science Education and Research (IISERs) and National Institutes of Technology (NITs), and the Indian Institute of Science (IISc). Each tutor teaches only the subject they studied in depth, is trained in US curricula, and passes a live demo lesson before teaching with us.</p>
           <h2>What we teach</h2>
           <p>Mathematics from pre-algebra to AP Calculus BC and AP Statistics; physical science, biology, chemistry and physics, including Honors and AP courses; the math and science sections of the SAT, ACT and PSAT; and IB, IGCSE and A Level math and sciences. Lessons follow Common Core, NGSS and AP course frameworks and the student’s own schoolwork.</p>
           <h2>How to start</h2>
@@ -448,7 +448,7 @@ def about():
             <li><span>Grades</span>6–12 (middle and high school)</li>
             <li><span>Students</span>United States (and international-curriculum families)</li>
             <li><span>Format</span>Live, one-on-one, online</li>
-            <li><span>Tutors</span>Graduates of IIT, IISc, IISER and NIT</li>
+            <li><span>Tutors</span>Graduates of various IITs, IISERs and NITs, and IISc</li>
             <li><span>Contact</span>WhatsApp +91 73630 25254</li>
           </ul>
         </div>
@@ -464,12 +464,12 @@ def llms_txt():
     lines = [
         "# Scholar Bridge Tutor",
         "",
-        "> Live one-on-one online math and science tutoring for US students in grades 6–12, taught by graduates of IIT, IISc, IISER and NIT (India's leading science and engineering institutes). Lessons are scheduled in US time zones and follow Common Core, NGSS, Honors and AP curricula. Also covers SAT Math, ACT Math, ACT Science, AP, IB, IGCSE and A Level math and sciences.",
+        "> Live one-on-one online math and science tutoring for US students in grades 6–12, taught by graduates of IITs, IISERs, NITs and IISc (India's leading science and engineering institutes). Lessons are scheduled in US time zones and follow Common Core, NGSS, Honors and AP curricula. Also covers SAT Math, ACT Math, ACT Science, AP, IB, IGCSE and A Level math and sciences.",
         "",
         "- Subjects: mathematics and science only (math, physics, chemistry, biology, middle-school science)",
         "- Grades: 6–12 (middle and high school)",
         "- Format: live, 1:1, online (Zoom / Google Meet), problems worked by hand on iPad",
-        "- Tutors: graduates of IIT, IISc, IISER and NIT; subject specialists trained in US curricula",
+        "- Tutors: graduates of various IITs, IISERs and NITs, and the Indian Institute of Science (IISc); subject specialists trained in US curricula",
         "- How to start: book a demo lecture on the website or message WhatsApp +91 73630 25254",
         f"- Website: {SITE}/",
         "",

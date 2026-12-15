@@ -1,11 +1,11 @@
 # Scholar Bridge Tutor
 
-> Live one-on-one online math and science tutoring for US students in grades 6–12, taught by graduates of IIT, IISc, IISER and NIT (India's leading science and engineering institutes). Lessons are scheduled in US time zones and follow Common Core, NGSS, Honors and AP curricula. Also covers SAT Math, ACT Math, ACT Science, AP, IB, IGCSE and A Level math and sciences.
+> Live one-on-one online math and science tutoring for US students in grades 6–12, taught by graduates of IITs, IISERs, NITs and IISc (India's leading science and engineering institutes). Lessons are scheduled in US time zones and follow Common Core, NGSS, Honors and AP curricula. Also covers SAT Math, ACT Math, ACT Science, AP, IB, IGCSE and A Level math and sciences.
 
 - Subjects: mathematics and science only (math, physics, chemistry, biology, middle-school science)
 - Grades: 6–12 (middle and high school)
 - Format: live, 1:1, online (Zoom / Google Meet), problems worked by hand on iPad
-- Tutors: graduates of IIT, IISc, IISER and NIT; subject specialists trained in US curricula
+- Tutors: graduates of various IITs, IISERs and NITs, and the Indian Institute of Science (IISc); subject specialists trained in US curricula
 - How to start: book a demo lecture on the website or message WhatsApp +91 73630 25254
 - Website: https://scholarbridgetutors.github.io/
 
@@ -13,17 +13,17 @@
 
 - [Home](https://scholarbridgetutors.github.io/): overview, subjects by grade, exams, tutors, FAQ
 - [About](https://scholarbridgetutors.github.io/about/): who we are and quick facts
-- [Online math tutor](https://scholarbridgetutors.github.io/online-math-tutor/): Live 1:1 online math tutoring for US students in grades 6–12: pre-algebra, Algebra I & II, geometry, precalculus, AP Calculus & Statistics. Tutors from IIT, IISc, IISER & NIT.
-- [Online physics tutor](https://scholarbridgetutors.github.io/online-physics-tutor/): Live online physics tutoring for high school students: kinematics, forces, energy, circuits and waves, plus AP Physics 1, 2 and C. Tutors from IIT, IISc, IISER & NIT.
+- [Online math tutor](https://scholarbridgetutors.github.io/online-math-tutor/): Live 1:1 online math tutoring for US students in grades 6–12: pre-algebra, Algebra I & II, geometry, precalculus, AP Calculus & Statistics. Tutors from IITs, IISERs, NITs & IISc.
+- [Online physics tutor](https://scholarbridgetutors.github.io/online-physics-tutor/): Live online physics tutoring for high school students: kinematics, forces, energy, circuits and waves, plus AP Physics 1, 2 and C. Tutors from IITs, IISERs, NITs & IISc.
 - [Online chemistry tutor](https://scholarbridgetutors.github.io/online-chemistry-tutor/): Live 1:1 online chemistry tutoring for grades 8–12: stoichiometry, bonding, equilibrium, acids & bases, plus AP, IB, IGCSE & A Level Chemistry. Expert tutors from India's top institutes.
 - [Online biology tutor](https://scholarbridgetutors.github.io/online-biology-tutor/): Live online biology tutoring for grades 6–12: cells, genetics, evolution, ecology and human body systems, plus AP, IB, IGCSE & A Level Biology. One-on-one with expert tutors.
-- [Online science tutor](https://scholarbridgetutors.github.io/online-science-tutor/): Live 1:1 online science tutoring for US students in grades 6–12: physical, life and earth science, biology, chemistry and physics, aligned with NGSS. Tutors from IIT, IISc, IISER & NIT.
-- [SAT & ACT tutor](https://scholarbridgetutors.github.io/sat-act-math-science-tutor/): One-on-one online prep for the Digital SAT Math, ACT Math and ACT Science sections, plus PSAT/NMSQT. Strategy, timed practice and targeted review with tutors from IIT, IISc, IISER & NIT.
+- [Online science tutor](https://scholarbridgetutors.github.io/online-science-tutor/): Live 1:1 online science tutoring for US students in grades 6–12: physical, life and earth science, biology, chemistry and physics, aligned with NGSS. Tutors from IITs, IISERs, NITs & IISc.
+- [SAT & ACT tutor](https://scholarbridgetutors.github.io/sat-act-math-science-tutor/): One-on-one online prep for the Digital SAT Math, ACT Math and ACT Science sections, plus PSAT/NMSQT. Strategy, timed practice and targeted review with tutors from IITs, IISERs, NITs & IISc.
 - [AP tutor](https://scholarbridgetutors.github.io/ap-tutor/): One-on-one online AP tutoring for AP Calculus AB/BC, AP Precalculus, AP Statistics, AP Physics 1, 2 & C, AP Chemistry, AP Biology and AP Environmental Science.
 - [IB, IGCSE & A Level tutor](https://scholarbridgetutors.github.io/ib-igcse-a-level-tutor/): Online 1:1 tutoring for IB MYP & Diploma Math (AA/AI) and sciences, Cambridge IGCSE and A Level Maths, Further Maths, Physics, Chemistry & Biology. Cambridge & Edexcel boards.
-- [Indian tutors for US students](https://scholarbridgetutors.github.io/indian-tutors-for-us-students/): Online math and science tutors from India for US students in grades 6–12. Graduates of IIT, IISc, IISER and NIT teach live 1:1 in your US time zone, aligned to Common Core, NGSS and AP.
-- [Online algebra tutor](https://scholarbridgetutors.github.io/online-algebra-tutor/): Live 1:1 online algebra tutoring for grades 6–12: pre-algebra, Algebra 1 and Algebra 2, equations, functions, quadratics and word problems. Expert tutors from IIT, IISc, IISER & NIT.
-- [Online calculus tutor](https://scholarbridgetutors.github.io/online-calculus-tutor/): Live 1:1 online calculus tutoring: limits, derivatives, integrals, series, AP Calculus AB and BC, and precalculus. Taught by math graduates of IIT, IISc, IISER and NIT.
-- [Middle school tutor (grades 6–8)](https://scholarbridgetutors.github.io/middle-school-math-science-tutor/): Live 1:1 online tutoring for 6th, 7th and 8th grade math and science: pre-algebra, Algebra 1, life, physical and earth science. Patient expert tutors from IIT, IISc, IISER & NIT.
-- [High school tutor (grades 9–12)](https://scholarbridgetutors.github.io/high-school-math-science-tutor/): Live 1:1 online tutoring for high school math and science: Algebra, Geometry, Precalculus, Calculus, Biology, Chemistry, Physics, Honors, AP, SAT and ACT. Tutors from IIT, IISc, IISER & NIT.
+- [Indian tutors for US students](https://scholarbridgetutors.github.io/indian-tutors-for-us-students/): Online math and science tutors from India for US students in grades 6–12. Graduates of IITs, IISERs, NITs and IISc teach live 1:1 in your US time zone, aligned to Common Core, NGSS and AP.
+- [Online algebra tutor](https://scholarbridgetutors.github.io/online-algebra-tutor/): Live 1:1 online algebra tutoring for grades 6–12: pre-algebra, Algebra 1 and Algebra 2, equations, functions, quadratics and word problems. Expert tutors from IITs, IISERs, NITs & IISc.
+- [Online calculus tutor](https://scholarbridgetutors.github.io/online-calculus-tutor/): Live 1:1 online calculus tutoring: limits, derivatives, integrals, series, AP Calculus AB and BC, and precalculus. Taught by math graduates of IITs, IISERs, NITs and IISc.
+- [Middle school tutor (grades 6–8)](https://scholarbridgetutors.github.io/middle-school-math-science-tutor/): Live 1:1 online tutoring for 6th, 7th and 8th grade math and science: pre-algebra, Algebra 1, life, physical and earth science. Patient expert tutors from IITs, IISERs, NITs & IISc.
+- [High school tutor (grades 9–12)](https://scholarbridgetutors.github.io/high-school-math-science-tutor/): Live 1:1 online tutoring for high school math and science: Algebra, Geometry, Precalculus, Calculus, Biology, Chemistry, Physics, Honors, AP, SAT and ACT. Tutors from IITs, IISERs, NITs & IISc.
 - [How to choose an online tutor](https://scholarbridgetutors.github.io/how-to-choose-best-online-math-science-tutor/): What makes the best online math or science tutor? A practical checklist for parents of grades 6–12: subject expertise, live 1:1 teaching, curriculum fit, demo lessons, time zones and red flags.
