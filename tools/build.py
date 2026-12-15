@@ -4,6 +4,7 @@ and refreshes the shared footer in index.html.
 Run from the repo root:  python tools/build.py
 """
 import datetime
+import hashlib
 import html
 import json
 import pathlib
@@ -18,6 +19,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://scholarbridgetutors.github.io"
 WA = "917363025254"
 TODAY = datetime.date.today().isoformat()
+# Cache-busting version: changes whenever the CSS or JS changes
+V = hashlib.sha1((ROOT / "assets/css/styles.css").read_bytes() + (ROOT / "assets/js/main.js").read_bytes()).hexdigest()[:8]
 FONTS = "https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
 
 
@@ -134,7 +137,7 @@ def head(title, desc, url, image, schema):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="{FONTS}" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v={V}">
   <script type="application/ld+json">
 {json.dumps(schema, ensure_ascii=False, indent=2)}
   </script>
@@ -303,7 +306,7 @@ def landing(p):
   </a>
 
 {WA_SYMBOL}
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v={V}" defer></script>
 </body>
 </html>
 """
@@ -329,7 +332,7 @@ def not_found():
   </main>
 {footer('/')}
 {WA_SYMBOL}
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v={V}" defer></script>
 </body>
 </html>
 """
@@ -357,6 +360,8 @@ def main():
     start, end = "<!-- FOOTER:START -->", "<!-- FOOTER:END -->"
     a, b = s.index(start) + len(start), s.index(end)
     s = s[:a] + "\n" + footer("") + "\n  " + s[b:]
+    s = re.sub(r'/assets/css/styles\.css(\?v=\w+)?"', f'/assets/css/styles.css?v={V}"', s)
+    s = re.sub(r'/assets/js/main\.js(\?v=\w+)?"', f'/assets/js/main.js?v={V}"', s)
     idx.write_text(s, encoding="utf-8")
     print("updated index footer, sitemap.xml, robots.txt, 404.html")
 
