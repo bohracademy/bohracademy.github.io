@@ -11,11 +11,11 @@ assets/favicon.svg      logo mark
 
 ## Publish on GitHub Pages (organization site)
 
-1. In the organization, create a **public** repository named exactly `scholarbridgetutors.github.io`
-   (org: `scholarbridgetutors`).
+1. In the organization, create a **public** repository named exactly `bohracademy.github.io`
+   (org: `bohracademy`).
 2. Upload these files to the repo root (or `git push` them to `main`).
 3. Repo **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)`**.
-4. The site goes live at https://scholarbridgetutors.github.io within a minute or two.
+4. The site goes live at https://bohracademy.github.io within a minute or two.
 
 ## Editing
 

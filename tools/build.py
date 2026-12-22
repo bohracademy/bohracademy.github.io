@@ -16,7 +16,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from pages import PAGES, GUIDE, ABOUT  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://scholarbridgetutors.github.io"
+SITE = "https://bohracademy.github.io"
 WA = "917363025254"
 TODAY = datetime.date.today().isoformat()
 # Cache-busting version: changes whenever the CSS or JS changes
