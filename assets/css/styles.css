@@ -12,13 +12,14 @@
   --line-strong: rgba(16, 24, 38, .28);
   --accent: #E2552B;
   --accent-deep: #C2431D;
-  --night: #0E1522;
-  --night-2: #18212F;
-  --brass: #D4AE6A;
+  --night: #0B1F44;
+  --night-2: #142A55;
+  --brass: #E2B84A;
 
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --brandface: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
   --hand: "Caveat", "Bradley Hand", cursive;
 
   --wrap: 1240px;
@@ -137,10 +138,11 @@ figure { margin: 0; }
 .nav__inner { display: flex; align-items: center; gap: 32px; height: 76px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); }
 .brand__mark { width: 38px; height: 38px; }
-.brand__word { font-family: var(--serif); font-variation-settings: "opsz" 48; font-size: 21px; font-weight: 450; letter-spacing: -.02em; line-height: 1; display: flex; flex-direction: column; }
-.brand__word small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin-top: 5px; font-weight: 400; }
+.brand__word { font-family: var(--brandface); font-size: 25px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; line-height: .9; display: flex; flex-direction: column; align-items: center; }
+.brand__word small { font-family: var(--brandface); font-size: 10.5px; font-weight: 600; letter-spacing: .38em; margin-right: -.38em; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; display: flex; align-items: center; gap: 5px; }
+.brand__word small::before, .brand__word small::after { content: ""; width: 9px; height: 1.5px; background: var(--brass); }
 .brand--light { color: var(--paper); }
-.brand--light .brand__word small { color: rgba(245,241,232,.55); }
+.brand--light .brand__word small { color: rgba(245,241,232,.75); }
 .nav__links { display: flex; gap: 30px; margin-left: auto; font-size: 15px; color: var(--ink-2); }
 .nav__links a { position: relative; padding: 4px 0; }
 .nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
@@ -159,7 +161,7 @@ figure { margin: 0; }
 .hero__grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
 .hero__copy { display: grid; gap: 28px; }
 .hero__subline { font-family: var(--serif); font-variation-settings: "opsz" 72, "SOFT" 50; font-style: italic; font-weight: 340; font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.2; letter-spacing: -.015em; color: var(--ink-2); max-width: 20em; margin-top: -8px; }
-.footer__slogan { font-family: var(--serif); font-style: italic; font-variation-settings: "opsz" 72, "SOFT" 100; font-size: 22px; color: var(--brass); margin-top: 18px; }
+.footer__slogan { font-family: var(--brandface); font-style: italic; font-weight: 500; font-size: 25px; line-height: 1.25; color: var(--brass); margin-top: 18px; }
 .hero__actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 6px; }
 .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: 22px 0 0; border-top: 1px solid var(--line); padding-top: 24px; }
 .facts div { padding-right: clamp(20px, 3vw, 44px); margin-right: clamp(20px, 3vw, 44px); border-right: 1px solid var(--line); }
