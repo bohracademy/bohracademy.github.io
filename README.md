@@ -19,7 +19,7 @@ assets/favicon.svg      logo mark
 
 ## Editing
 
-- **WhatsApp number:** search `917363025254` in `index.html` (international format, no `+`).
+- **WhatsApp number:** search `919144654084` in `index.html` (international format, no `+`).
 - **Copy:** every section is commented in `index.html` (HERO, APPROACH, SUBJECTS, TUTORS, FAQ, CTA).
 - **Photos:** hot-linked from Unsplash (free license, credit in footer). Swap any `images.unsplash.com/...` URL to change a photo.
 - **Colors & fonts:** CSS variables at the top of `styles.css`.

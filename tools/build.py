@@ -14,10 +14,37 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from pages import PAGES, GUIDE, ABOUT  # noqa: E402
+from regions import REGIONS, CONTENT, blocks, swaps  # noqa: E402
+
+GLOBE = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+ORDER = ["us", "uk", "ca", "au"]
+
+
+def region_switch(current=None):
+    """Country menu for the header. current is a region code, or None on pages for everyone."""
+    label = REGIONS[current][3] if current else "Country"
+    items = "".join(
+        f'<a href="{REGIONS[c][0]}" data-region-link="{c}" hreflang="{REGIONS[c][1]}"{" aria-current=\"true\"" if c == current else ""}>{REGIONS[c][4]}</a>'
+        for c in ORDER)
+    return (f'<details class="region" data-region-menu><summary aria-label="Choose your country">{GLOBE}<span>{label}</span></summary>'
+            f'<div class="region__menu"><p>Tutoring for students in</p>{items}</div></details>')
+
+
+def hreflang_links():
+    links = [f'<link rel="alternate" hreflang="{REGIONS[c][1]}" href="{SITE}{REGIONS[c][0]}">' for c in ORDER]
+    links.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}/">')
+    return "\n  ".join(links)
+
+
+# Sends first-time visitors on the US home page to their country's version,
+# using only the device time zone (no tracking, no third-party lookup).
+AUTOSWITCH = """<script>
+  (function(){try{var r=localStorage.getItem('bohr-region');if(!r){var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';r=/^Australia\\//.test(z)?'au':/^Europe\\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)$/.test(z)?'uk':/^America\\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Regina|Swift_Current|Halifax|Moncton|Glace_Bay|Goose_Bay|St_Johns|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Creston|Yellowknife|Inuvik|Iqaluit|Rankin_Inlet|Resolute|Cambridge_Bay|Atikokan|Thunder_Bay|Nipigon|Rainy_River|Pangnirtung)$/.test(z)?'ca':'us'}if(/^(uk|au|ca)$/.test(r)&&!/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)){location.replace('/'+r+'/'+location.search+location.hash)}}catch(e){}})();
+  </script>"""
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://bohracademy.github.io"
-WA = "917363025254"
+WA = "919144654084"
 TODAY = datetime.date.today().isoformat()
 # Cache-busting version: changes whenever the CSS or JS changes
 V = hashlib.sha1((ROOT / "assets/css/styles.css").read_bytes() + (ROOT / "assets/js/main.js").read_bytes()).hexdigest()[:8]
@@ -43,10 +70,21 @@ WA_SYMBOL = open(ROOT / "index.html", encoding="utf-8").read()
 WA_SYMBOL = WA_SYMBOL[WA_SYMBOL.index('  <svg width="0" height="0"'):WA_SYMBOL.index("  </svg>\n\n  <script") + len("  </svg>\n")]
 
 
-def footer(prefix):
-    """Shared footer. prefix is '' on the home page and '/' elsewhere."""
+def footer(prefix, region=None):
+    """Shared footer. prefix is '' on a home page and '/' elsewhere; region is set on the UK, Canada and Australia home pages."""
+    regions_row = " · ".join(f'<a href="{REGIONS[c][0]}" data-region-link="{c}" hreflang="{REGIONS[c][1]}">{REGIONS[c][4]}</a>' for c in ORDER)
+    if region:
+        c = CONTENT[region]
+        return _footer(prefix, c["footer_tag"], c["footer_meta"],
+                       "\n".join(f'        <a href="#{a}">{t}</a>' for a, t in [("subjects", "Subjects"), ("exams", "Exams &amp; courses"), ("tutors", "Our tutors"), ("how", "How it works")]),
+                       "\n".join(f'        <a href="{u}">{t}</a>' for u, t in c["explore"]) + f'\n        <a href="/{ABOUT["slug"]}/">About Bohr Academy</a>',
+                       regions_row)
     tutoring = "\n".join(f'        <a href="/{p["slug"]}/">{html.escape(p["nav"])}</a>' for p in PAGES if p.get("group") != "more")
     resources = "\n".join(f'        <a href="/{p["slug"]}/">{html.escape(p["nav"])}</a>' for p in [x for x in PAGES if x.get("group") == "more"] + [GUIDE, ABOUT])
+    return _footer(prefix, "Live one-on-one online math &amp; science tutoring for US students in grades 6–12, by tutors from IITs, IISERs, NITs and IISc.", "Grades 6–12 · Online", tutoring, resources, regions_row)
+
+
+def _footer(prefix, tag, meta, tutoring, resources, regions_row):
     return f"""  <footer class="footer">
     <div class="wrap footer__grid">
       <div>
@@ -55,7 +93,7 @@ def footer(prefix):
           <span class="brand__word">Bohr<small>Academy</small></span>
         </a>
         <p class="footer__slogan">Learn from the best.<br>Achieve beyond borders.</p>
-        <p class="footer__tag">Live one-on-one online math &amp; science tutoring for US students in grades 6–12, by tutors from IITs, IISERs, NITs and IISc.</p>
+        <p class="footer__tag">{tag}</p>
       </div>
       <nav class="footer__col" aria-label="Tutoring">
         <p>Tutoring</p>
@@ -69,10 +107,11 @@ def footer(prefix):
       <div class="footer__col">
         <p>Contact</p>
         <a href="{wa('Hi Bohr Academy! I’d like to book a demo lecture.')}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
-        <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp · +91 73630 25254</a>
-        <span>Grades 6–12 · Online</span>
+        <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp · +91 91446 54084</a>
+        <span>{meta}</span>
       </div>
     </div>
+    <p class="wrap footer__regions"><span>Bohr Academy for students in</span> {regions_row}</p>
     <div class="wrap footer__base">
       <span>© <span data-year>{datetime.date.today().year}</span> Bohr Academy</span>
       <span>Photography via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
@@ -80,7 +119,7 @@ def footer(prefix):
   </footer>"""
 
 
-def header():
+def header(region="us"):
     links = "\n".join(f'        <a href="/#{a}">{t}</a>' for a, t in [("approach", "Approach"), ("subjects", "Subjects"), ("exams", "Exams"), ("tutors", "Tutors"), ("how", "How it works"), ("faq", "FAQ")])
     mlinks = links.replace("        <a", "      <a")
     demo = wa("Hi Bohr Academy! I’d like to book a demo lecture.")
@@ -93,6 +132,7 @@ def header():
       <nav class="nav__links" aria-label="Primary">
 {links}
       </nav>
+      {region_switch(region)}
       <a class="btn btn--ink btn--sm nav__cta" href="{demo}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-menu-btn><span></span><span></span></button>
     </div>
@@ -104,20 +144,23 @@ def header():
   </header>"""
 
 
-def head(title, desc, url, image, schema):
+def head(title, desc, url, image, schema, region=None, alternates=False):
+    lang, locale = (REGIONS[region][1], REGIONS[region][2]) if region else ("en", "en_US")
+    attr = f' data-region="{region}"' if region else ""
+    alt = ("\n  " + hreflang_links()) if alternates else ""
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}"{attr}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(desc)}">
-  <link rel="canonical" href="{url}">
+  <link rel="canonical" href="{url}">{alt}
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#F5F1E8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Bohr Academy">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{locale}">
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(desc)}">
@@ -190,11 +233,11 @@ def landing(p):
           </details>""" for i, (q, a) in enumerate(p["faq"]))
     related = "\n".join(f'          <a href="/{o["slug"]}/">{html.escape(o["nav"])}</a>' for o in PAGES if o is not p)
 
-    return f"""{head(title, p['desc'], url, img(p['img'], 1200, 630), schema)}
+    return f"""{head(title, p['desc'], url, img(p['img'], 1200, 630), schema, region='us')}
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-{header()}
+{header('us')}
 
   <main id="main">
     <section class="lp-hero">
@@ -315,7 +358,7 @@ def shell(title, desc, url, image, schema, crumb, body):
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-{header()}
+{header(None)}
 
   <main id="main">
 {body}
@@ -423,30 +466,31 @@ def about():
         {crumbs_html(a['nav'])}
         <p class="eyebrow"><span class="eyebrow__num">§</span> About us</p>
         <h1 class="display">About <em>Bohr Academy.</em></h1>
-        <p class="lede">An online academy that teaches mathematics and science, and nothing else, to students in grades 6–12 in the United States.</p>
+        <p class="lede">An online academy that teaches mathematics and science, and nothing else, to middle and high school students in the United States, the United Kingdom, Canada and Australia.</p>
       </div>
     </section>
     <section class="section" style="padding-top:0">
       <div class="wrap">
         <div class="article__body prose">
           <h2>What we do</h2>
-          <p><strong>Bohr Academy</strong> provides live, one-on-one online tutoring in <strong>math and science</strong> for <strong>US middle and high school students (grades 6–12)</strong>. Lessons take place over Zoom or Google Meet, with tutors working every problem by hand on an iPad, and are scheduled in the family’s US time zone.</p>
+          <p><strong>Bohr Academy</strong> provides live, one-on-one online tutoring in <strong>math and science</strong> for <strong>middle and high school students</strong> in the <a class="link-under" href="/">United States</a>, the <a class="link-under" href="/uk/">United Kingdom</a>, <a class="link-under" href="/ca/">Canada</a> and <a class="link-under" href="/au/">Australia</a>. Lessons take place over Zoom or Google Meet, with tutors working every problem by hand on an iPad, and are scheduled in the family’s local time zone.</p>
           <h2>Who teaches</h2>
-          <p>Our tutors are graduates of <strong>India’s leading science and engineering institutes</strong>: Indian Institutes of Technology (IITs), Indian Institutes of Science Education and Research (IISERs) and National Institutes of Technology (NITs), and the Indian Institute of Science (IISc). Each tutor teaches only the subject they studied in depth, is trained in US curricula, and passes a live demo lesson before teaching with us.</p>
+          <p>Our tutors are graduates of <strong>India’s leading science and engineering institutes</strong>: Indian Institutes of Technology (IITs), Indian Institutes of Science Education and Research (IISERs) and National Institutes of Technology (NITs), and the Indian Institute of Science (IISc). Each tutor teaches only the subject they studied in depth, is trained in the curricula they teach, and passes a live demo lesson before teaching with us.</p>
           <h2>What we teach</h2>
           <p>Mathematics from pre-algebra to AP Calculus BC and AP Statistics; physical science, biology, chemistry and physics, including Honors and AP courses; the math and science sections of the SAT, ACT and PSAT; and IB, IGCSE and A Level math and sciences. Lessons follow Common Core, NGSS and AP course frameworks and the student’s own schoolwork.</p>
+          <p>For UK students we teach KS3, GCSE, IGCSE and A Level maths and sciences for every major exam board; for Australian students, NAPLAN Numeracy and senior maths and sciences for the HSC, VCE, QCE, WACE and SACE; and for Canadian students, provincial math and science courses, AP and IB.</p>
           <h2>How to start</h2>
-          <p>Families begin with a <strong>demo lecture</strong>. Use the “Book a demo lecture” button on any page, or message us on WhatsApp at <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">+91 73630 25254</a>.</p>
+          <p>Families begin with a <strong>demo lecture</strong>. Use the “Book a demo lecture” button on any page, or message us on WhatsApp at <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">+91 91446 54084</a>.</p>
           <h2>Quick facts</h2>
           <ul class="facts-list">
             <li><span>Name</span>Bohr Academy</li>
             <li><span>Website</span>{SITE}</li>
             <li><span>Subjects</span>Mathematics and science only</li>
-            <li><span>Grades</span>6–12 (middle and high school)</li>
-            <li><span>Students</span>United States (and international-curriculum families)</li>
+            <li><span>Levels</span>Grades 6–12 (US, Canada) · Years 7–13 (UK) · Years 7–12 (Australia)</li>
+            <li><span>Students</span>United States, United Kingdom, Canada and Australia</li>
             <li><span>Format</span>Live, one-on-one, online</li>
             <li><span>Tutors</span>Graduates of various IITs, IISERs and NITs, and IISc</li>
-            <li><span>Contact</span>WhatsApp +91 73630 25254</li>
+            <li><span>Contact</span>WhatsApp +91 91446 54084</li>
           </ul>
         </div>
         <div class="related reveal" style="margin-top:48px">
@@ -463,18 +507,21 @@ def llms_txt():
         "",
         "Tagline: Learn from the best. Achieve beyond borders. Your child deserves the best tutors.",
         "",
-        "> Live one-on-one online math and science tutoring for US students in grades 6–12, taught by graduates of IITs, IISERs, NITs and IISc (India's leading science and engineering institutes). Lessons are scheduled in US time zones and follow Common Core, NGSS, Honors and AP curricula. Also covers SAT Math, ACT Math, ACT Science, AP, IB, IGCSE and A Level math and sciences.",
+        "> Live one-on-one online math and science tutoring for middle and high school students in the United States, United Kingdom, Canada and Australia, taught by graduates of IITs, IISERs, NITs and IISc (India's leading science and engineering institutes). Lessons are scheduled in the family's local time zone and follow the student's own curriculum: Common Core, NGSS, AP and SAT/ACT in the US; KS3, GCSE, IGCSE and A Level in the UK; NAPLAN, HSC, VCE, QCE, WACE and SACE in Australia; provincial courses, AP and IB in Canada.",
         "",
         "- Subjects: mathematics and science only (math, physics, chemistry, biology, middle-school science)",
-        "- Grades: 6–12 (middle and high school)",
+        "- Levels: grades 6–12 (US, Canada), Years 7–13 (UK), Years 7–12 (Australia)",
         "- Format: live, 1:1, online (Zoom / Google Meet), problems worked by hand on iPad",
-        "- Tutors: graduates of various IITs, IISERs and NITs, and the Indian Institute of Science (IISc); subject specialists trained in US curricula",
-        "- How to start: book a demo lecture on the website or message WhatsApp +91 73630 25254",
+        "- Tutors: graduates of various IITs, IISERs and NITs, and the Indian Institute of Science (IISc); subject specialists trained in the curricula they teach",
+        "- How to start: book a demo lecture on the website or message WhatsApp +91 91446 54084",
         f"- Website: {SITE}/",
         "",
         "## Pages",
         "",
-        f"- [Home]({SITE}/): overview, subjects by grade, exams, tutors, FAQ",
+        f"- [Home, United States]({SITE}/): overview, subjects by grade, exams, tutors, FAQ",
+        f"- [United Kingdom]({SITE}/uk/): KS3, GCSE, IGCSE and A Level maths and science tutoring, Years 7–13",
+        f"- [Australia]({SITE}/au/): NAPLAN, HSC, VCE, QCE, WACE and SACE maths and science tutoring, Years 7–12",
+        f"- [Canada]({SITE}/ca/): provincial, AP and IB math and science tutoring, grades 6–12",
         f"- [About]({SITE}/about/): who we are and quick facts",
     ]
     lines += [f"- [{p['nav']}]({SITE}/{p['slug']}/): {strip_tags(p['desc'])}" for p in PAGES]
@@ -487,7 +534,7 @@ def not_found():
     links = "\n".join(f'          <a href="/{o["slug"]}/">{html.escape(o["nav"])}</a>' for o in PAGES)
     page = f"""{head('Page not found | Bohr Academy', 'This page doesn’t exist. Explore online math and science tutoring for grades 6–12.', SITE + '/404.html', img('photo-1758612214848-04e700d192ce', 1200, 630), schema)}
 <body>
-{header()}
+{header(None)}
   <main id="main">
     <section class="section">
       <div class="wrap">
@@ -509,6 +556,45 @@ def not_found():
     return page.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')
 
 
+def region_home(code, master):
+    """Builds /uk/, /au/ or /ca/ from the finished US home page."""
+    c = CONTENT[code]
+    path = REGIONS[code][0]
+    url = SITE + path
+    s = master
+    # head
+    body = s[s.index("</head>") + len("</head>"):]
+    faq = [(q, a) for q, a in c["faq"]]
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": c["title"], "description": c["desc"],
+         "inLanguage": REGIONS[code][1], "isPartOf": {"@id": f"{SITE}/#website"}, "about": ORG_REF},
+        {"@type": "Service", "name": f"Online {c['subject_word']} and science tutoring for {c['audience']}", "serviceType": "Online tutoring",
+         "provider": ORG_REF, "areaServed": {"@type": "Country", "name": c["country"]}, "url": url,
+         "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": c["audience"]},
+         "knowsAbout": c["knows"]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in faq]}]}
+    s = head(c["title"], c["desc"], url, img("photo-1758612214848-04e700d192ce", 1200, 630), schema, region=code, alternates=True) + body
+    # marked blocks
+    for key, new in blocks(code).items():
+        a, b = f"<!-- R:{key} -->", f"<!-- /R:{key} -->"
+        i, j = s.index(a), s.index(b)
+        s = s[:i] + a + new + s[j:]
+    # explore links, footer, country menu
+    es, ee = "<!-- EXPLORE:START -->", "<!-- EXPLORE:END -->"
+    links = " ".join(f'<a class="link-under" href="{u}">{t}</a>' for u, t in c["explore"])
+    s = s[:s.index(es) + len(es)] + f'\n        <nav class="explore reveal" aria-label="More from Bohr Academy"><span>Explore</span> {links}</nav>\n        ' + s[s.index(ee):]
+    fs, fe = "<!-- FOOTER:START -->", "<!-- FOOTER:END -->"
+    s = s[:s.index(fs) + len(fs)] + "\n" + footer("", code) + "\n  " + s[s.index(fe):]
+    rs, re_ = "<!-- REGION:START -->", "<!-- REGION:END -->"
+    s = s[:s.index(rs) + len(rs)] + region_switch(code) + s[s.index(re_):]
+    for old, new in swaps(code):
+        s = s.replace(old, new)
+    out = ROOT / path.strip("/") / "index.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(s, encoding="utf-8")
+    print("wrote", out.relative_to(ROOT))
+
+
 def main():
     for p in PAGES:
         out = ROOT / p["slug"] / "index.html"
@@ -524,7 +610,7 @@ def main():
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
 
-    urls = [(f"{SITE}/", "1.0")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES] + [(f"{SITE}/{GUIDE['slug']}/", "0.7"), (f"{SITE}/{ABOUT['slug']}/", "0.6")]
+    urls = [(f"{SITE}/", "1.0")] + [(SITE + REGIONS[c][0], "0.9") for c in ("uk", "ca", "au")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES] + [(f"{SITE}/{GUIDE['slug']}/", "0.7"), (f"{SITE}/{ABOUT['slug']}/", "0.6")]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap += [f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for u, pr in urls]
     sitemap.append("</urlset>")
@@ -553,12 +639,22 @@ def main():
         if node["@type"] == "FAQPage":
             node["mainEntity"] = [{"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in qa]
         if node["@type"] == "EducationalOrganization":
+            node["areaServed"] = [{"@type": "Country", "name": REGIONS[c][4]} for c in ORDER]
+            node["description"] = "Live one-on-one online math and science tutoring for middle and high school students in the United States, United Kingdom, Canada and Australia, taught by graduates of IITs, IISERs, NITs and IISc."
+            node["knowsAbout"] = list(dict.fromkeys(node["knowsAbout"] + [k for c in ("uk", "au", "ca") for k in CONTENT[c]["knows"]]))
             node["hasOfferCatalog"]["itemListElement"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["nav"], "url": f"{SITE}/{p['slug']}/"}} for p in PAGES]
     s = s[:m.start(2)] + "\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n  " + s[m.end(2):]
+    # Country menu in the nav, hreflang links and the first-visit country switch
+    rs, re_ = "<!-- REGION:START -->", "<!-- REGION:END -->"
+    s = s[:s.index(rs) + len(rs)] + region_switch("us") + s[s.index(re_):]
+    hs, he = "<!-- HREFLANG:START -->", "<!-- HREFLANG:END -->"
+    s = s[:s.index(hs) + len(hs)] + "\n  " + hreflang_links() + "\n  " + AUTOSWITCH + "\n  " + s[s.index(he):]
     s = re.sub(r'/assets/css/styles\.css(\?v=\w+)?"', f'/assets/css/styles.css?v={V}"', s)
     s = re.sub(r'/assets/js/main\.js(\?v=\w+)?"', f'/assets/js/main.js?v={V}"', s)
     idx.write_text(s, encoding="utf-8")
     print("updated index footer, sitemap.xml, robots.txt, 404.html")
+    for code in ("uk", "ca", "au"):
+        region_home(code, s)
 
 
 if __name__ == "__main__":

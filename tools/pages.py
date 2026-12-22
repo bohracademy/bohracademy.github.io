@@ -383,6 +383,6 @@ GUIDE = dict(
 ABOUT = dict(
   slug="about",
   nav="About Bohr Academy",
-  title="About Bohr Academy | Online Math & Science Tutoring for US Students",
-  desc="Bohr Academy is an online academy teaching math and science to US students in grades 6–12, with tutors who graduated from IITs, IISERs, NITs and IISc in India.",
+  title="About Bohr Academy | Online Math & Science Tutoring for US, UK, Canadian & Australian Students",
+  desc="Bohr Academy is an online academy teaching math and science to middle and high school students in the US, UK, Canada and Australia, with tutors who graduated from IITs, IISERs, NITs and IISc in India.",
 )

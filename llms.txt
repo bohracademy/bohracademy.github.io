@@ -2,18 +2,21 @@
 
 Tagline: Learn from the best. Achieve beyond borders. Your child deserves the best tutors.
 
-> Live one-on-one online math and science tutoring for US students in grades 6–12, taught by graduates of IITs, IISERs, NITs and IISc (India's leading science and engineering institutes). Lessons are scheduled in US time zones and follow Common Core, NGSS, Honors and AP curricula. Also covers SAT Math, ACT Math, ACT Science, AP, IB, IGCSE and A Level math and sciences.
+> Live one-on-one online math and science tutoring for middle and high school students in the United States, United Kingdom, Canada and Australia, taught by graduates of IITs, IISERs, NITs and IISc (India's leading science and engineering institutes). Lessons are scheduled in the family's local time zone and follow the student's own curriculum: Common Core, NGSS, AP and SAT/ACT in the US; KS3, GCSE, IGCSE and A Level in the UK; NAPLAN, HSC, VCE, QCE, WACE and SACE in Australia; provincial courses, AP and IB in Canada.
 
 - Subjects: mathematics and science only (math, physics, chemistry, biology, middle-school science)
-- Grades: 6–12 (middle and high school)
+- Levels: grades 6–12 (US, Canada), Years 7–13 (UK), Years 7–12 (Australia)
 - Format: live, 1:1, online (Zoom / Google Meet), problems worked by hand on iPad
-- Tutors: graduates of various IITs, IISERs and NITs, and the Indian Institute of Science (IISc); subject specialists trained in US curricula
-- How to start: book a demo lecture on the website or message WhatsApp +91 73630 25254
+- Tutors: graduates of various IITs, IISERs and NITs, and the Indian Institute of Science (IISc); subject specialists trained in the curricula they teach
+- How to start: book a demo lecture on the website or message WhatsApp +91 91446 54084
 - Website: https://bohracademy.github.io/
 
 ## Pages
 
-- [Home](https://bohracademy.github.io/): overview, subjects by grade, exams, tutors, FAQ
+- [Home, United States](https://bohracademy.github.io/): overview, subjects by grade, exams, tutors, FAQ
+- [United Kingdom](https://bohracademy.github.io/uk/): KS3, GCSE, IGCSE and A Level maths and science tutoring, Years 7–13
+- [Australia](https://bohracademy.github.io/au/): NAPLAN, HSC, VCE, QCE, WACE and SACE maths and science tutoring, Years 7–12
+- [Canada](https://bohracademy.github.io/ca/): provincial, AP and IB math and science tutoring, grades 6–12
 - [About](https://bohracademy.github.io/about/): who we are and quick facts
 - [Online math tutor](https://bohracademy.github.io/online-math-tutor/): Live 1:1 online math tutoring for US students in grades 6–12: pre-algebra, Algebra I & II, geometry, precalculus, AP Calculus & Statistics. Tutors from IITs, IISERs, NITs & IISc.
 - [Online physics tutor](https://bohracademy.github.io/online-physics-tutor/): Live online physics tutoring for high school students: kinematics, forces, energy, circuits and waves, plus AP Physics 1, 2 and C. Tutors from IITs, IISERs, NITs & IISc.
