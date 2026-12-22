@@ -136,7 +136,7 @@
     if (bad) { bad.closest('.field').classList.add('is-invalid'); bad.focus(); return; }
     const f = form.elements;
     const lines = [
-      'Hi Scholar Bridge Tutor! I’d like to book a demo lecture.',
+      'Hi Bohr Academy! I’d like to book a demo lecture.',
       '',
       `Name: ${f.name.value.trim()}`,
       `Grade: ${f.grade.value}`,

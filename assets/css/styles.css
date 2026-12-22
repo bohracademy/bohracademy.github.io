@@ -1,5 +1,5 @@
 /* ==========================================================
-   Scholar Bridge Tutor — styles
+   Bohr Academy — styles
    ========================================================== */
 :root {
   --paper: #F5F1E8;
@@ -506,3 +506,6 @@ figure { margin: 0; }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+.display--hero { font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1.02; }
+.display--hero em { display: inline-block; margin-top: .08em; }

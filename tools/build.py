@@ -39,9 +39,11 @@ def strip_tags(s):
 
 BRAND_SVG = """<svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="14" fill="{bg}"/>
-          <path d="M12 44 Q32 8 52 44" fill="none" stroke="{fg}" stroke-width="4" stroke-linecap="round"/>
-          <path d="M8 44 H56" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M22 30 V44 M32 26 V44 M42 30 V44" stroke="{fg}" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+          <circle cx="32" cy="32" r="21" fill="none" stroke="{fg}" stroke-width="2.4" opacity=".5"/>
+          <circle cx="32" cy="32" r="12.5" fill="none" stroke="{fg}" stroke-width="2.6"/>
+          <circle cx="32" cy="32" r="5.2" fill="var(--accent)"/>
+          <circle cx="46.8" cy="17.2" r="3.6" fill="{fg}"/>
+          <circle cx="19.5" cy="32" r="3" fill="{fg}"/>
         </svg>"""
 
 WA_SYMBOL = open(ROOT / "index.html", encoding="utf-8").read()
@@ -55,11 +57,11 @@ def footer(prefix):
     return f"""  <footer class="footer">
     <div class="wrap footer__grid">
       <div>
-        <a href="{prefix or '#top'}" class="brand brand--light" aria-label="Scholar Bridge Tutor, home">
+        <a href="{prefix or '#top'}" class="brand brand--light" aria-label="Bohr Academy, home">
           {BRAND_SVG.format(bg="var(--paper)", fg="var(--night)")}
-          <span class="brand__word">Scholar Bridge<small>Tutor</small></span>
+          <span class="brand__word">Bohr<small>Academy</small></span>
         </a>
-        <p class="footer__slogan">Learn from the best.</p>
+        <p class="footer__slogan">Learn from the best.<br>Achieve beyond borders.</p>
         <p class="footer__tag">Live one-on-one online math &amp; science tutoring for US students in grades 6–12, by tutors from IITs, IISERs, NITs and IISc.</p>
       </div>
       <nav class="footer__col" aria-label="Tutoring">
@@ -73,13 +75,13 @@ def footer(prefix):
       </nav>
       <div class="footer__col">
         <p>Contact</p>
-        <a href="{wa('Hi Scholar Bridge Tutor! I’d like to book a demo lecture.')}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
+        <a href="{wa('Hi Bohr Academy! I’d like to book a demo lecture.')}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
         <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp · +91 73630 25254</a>
         <span>Grades 6–12 · Online</span>
       </div>
     </div>
     <div class="wrap footer__base">
-      <span>© <span data-year>{datetime.date.today().year}</span> Scholar Bridge Tutor</span>
+      <span>© <span data-year>{datetime.date.today().year}</span> Bohr Academy</span>
       <span>Photography via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
     </div>
   </footer>"""
@@ -88,12 +90,12 @@ def footer(prefix):
 def header():
     links = "\n".join(f'        <a href="/#{a}">{t}</a>' for a, t in [("approach", "Approach"), ("subjects", "Subjects"), ("exams", "Exams"), ("tutors", "Tutors"), ("how", "How it works"), ("faq", "FAQ")])
     mlinks = links.replace("        <a", "      <a")
-    demo = wa("Hi Scholar Bridge Tutor! I’d like to book a demo lecture.")
+    demo = wa("Hi Bohr Academy! I’d like to book a demo lecture.")
     return f"""  <header class="nav" data-nav>
     <div class="wrap nav__inner">
-      <a href="/" class="brand" aria-label="Scholar Bridge Tutor, home">
+      <a href="/" class="brand" aria-label="Bohr Academy, home">
         {BRAND_SVG.format(bg="currentColor", fg="var(--paper)")}
-        <span class="brand__word">Scholar Bridge<small>Tutor</small></span>
+        <span class="brand__word">Bohr<small>Academy</small></span>
       </a>
       <nav class="nav__links" aria-label="Primary">
 {links}
@@ -121,7 +123,7 @@ def head(title, desc, url, image, schema):
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#F5F1E8">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Scholar Bridge Tutor">
+  <meta property="og:site_name" content="Bohr Academy">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{html.escape(title)}">
@@ -150,7 +152,7 @@ def landing(p):
     url = f"{SITE}/{p['slug']}/"
     title = p["title"]
     h1_text = strip_tags(p["h1"])
-    demo_link = wa("Hi Scholar Bridge Tutor! I’d like to book a demo lecture" + (f" ({p['demo']})." if p["demo"] else "."))
+    demo_link = wa("Hi Bohr Academy! I’d like to book a demo lecture" + (f" ({p['demo']})." if p["demo"] else "."))
     how = p.get("how") or f"How we teach <em>{html.escape(p['nav'].replace('Online ', '').replace(' tutor', '').strip())}.</em>"
     schema = {
         "@context": "https://schema.org",
@@ -300,7 +302,7 @@ def landing(p):
 
 {footer('/')}
 
-  <a class="wa-float" href="https://wa.me/{WA}?text={quote('Hi Scholar Bridge Tutor! I’d like to know more about tutoring.')}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <a class="wa-float" href="https://wa.me/{WA}?text={quote('Hi Bohr Academy! I’d like to know more about tutoring.')}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
     <span>Chat with us</span>
   </a>
@@ -314,7 +316,7 @@ def landing(p):
 
 def shell(title, desc, url, image, schema, crumb, body):
     """Simple page: header, breadcrumb hero area, body, CTA, footer."""
-    demo = wa("Hi Scholar Bridge Tutor! I’d like to book a demo lecture.")
+    demo = wa("Hi Bohr Academy! I’d like to book a demo lecture.")
     return f"""{head(title, desc, url, image, schema)}
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -395,8 +397,8 @@ def guide():
         <figure class="frame article__img"><img src="{img(g['img'], 1400, 700)}" alt="{html.escape(g['img_alt'])}" width="1400" height="700" fetchpriority="high"></figure>
         <div class="article__body prose">
 {secs}
-          <h2>How Scholar Bridge approaches it</h2>
-          <p>We built Scholar Bridge around this checklist: subject-specialist tutors who graduated from IITs, IISERs, NITs and IISc; live one-on-one lessons worked by hand on iPad; teaching that follows your child’s own US curriculum; short updates for parents; scheduling in your US time zone; and a demo lecture before you commit. See our <a class="link-under" href="/online-math-tutor/">online math tutoring</a> and <a class="link-under" href="/online-science-tutor/">online science tutoring</a>.</p>
+          <h2>How Bohr Academy approaches it</h2>
+          <p>We built Bohr Academy around this checklist: subject-specialist tutors who graduated from IITs, IISERs, NITs and IISc; live one-on-one lessons worked by hand on iPad; teaching that follows your child’s own US curriculum; short updates for parents; scheduling in your US time zone; and a demo lecture before you commit. See our <a class="link-under" href="/online-math-tutor/">online math tutoring</a> and <a class="link-under" href="/online-science-tutor/">online science tutoring</a>.</p>
         </div>
       </div>
     </article>
@@ -426,7 +428,7 @@ def about():
       <div class="wrap article__head">
         {crumbs_html(a['nav'])}
         <p class="eyebrow"><span class="eyebrow__num">§</span> About us</p>
-        <h1 class="display">About <em>Scholar Bridge Tutor.</em></h1>
+        <h1 class="display">About <em>Bohr Academy.</em></h1>
         <p class="lede">An online academy that teaches mathematics and science, and nothing else, to students in grades 6–12 in the United States.</p>
       </div>
     </section>
@@ -434,7 +436,7 @@ def about():
       <div class="wrap">
         <div class="article__body prose">
           <h2>What we do</h2>
-          <p><strong>Scholar Bridge Tutor</strong> provides live, one-on-one online tutoring in <strong>math and science</strong> for <strong>US middle and high school students (grades 6–12)</strong>. Lessons take place over Zoom or Google Meet, with tutors working every problem by hand on an iPad, and are scheduled in the family’s US time zone.</p>
+          <p><strong>Bohr Academy</strong> provides live, one-on-one online tutoring in <strong>math and science</strong> for <strong>US middle and high school students (grades 6–12)</strong>. Lessons take place over Zoom or Google Meet, with tutors working every problem by hand on an iPad, and are scheduled in the family’s US time zone.</p>
           <h2>Who teaches</h2>
           <p>Our tutors are graduates of <strong>India’s leading science and engineering institutes</strong>: Indian Institutes of Technology (IITs), Indian Institutes of Science Education and Research (IISERs) and National Institutes of Technology (NITs), and the Indian Institute of Science (IISc). Each tutor teaches only the subject they studied in depth, is trained in US curricula, and passes a live demo lesson before teaching with us.</p>
           <h2>What we teach</h2>
@@ -443,7 +445,7 @@ def about():
           <p>Families begin with a <strong>demo lecture</strong>. Use the “Book a demo lecture” button on any page, or message us on WhatsApp at <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">+91 73630 25254</a>.</p>
           <h2>Quick facts</h2>
           <ul class="facts-list">
-            <li><span>Name</span>Scholar Bridge Tutor</li>
+            <li><span>Name</span>Bohr Academy</li>
             <li><span>Website</span>{SITE}</li>
             <li><span>Subjects</span>Mathematics and science only</li>
             <li><span>Grades</span>6–12 (middle and high school)</li>
@@ -463,9 +465,9 @@ def about():
 
 def llms_txt():
     lines = [
-        "# Scholar Bridge Tutor",
+        "# Bohr Academy",
         "",
-        "Tagline: Learn from the best. Your child deserves the best tutors.",
+        "Tagline: Learn from the best. Achieve beyond borders. Your child deserves the best tutors.",
         "",
         "> Live one-on-one online math and science tutoring for US students in grades 6–12, taught by graduates of IITs, IISERs, NITs and IISc (India's leading science and engineering institutes). Lessons are scheduled in US time zones and follow Common Core, NGSS, Honors and AP curricula. Also covers SAT Math, ACT Math, ACT Science, AP, IB, IGCSE and A Level math and sciences.",
         "",
@@ -489,7 +491,7 @@ def llms_txt():
 def not_found():
     schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "Page not found"}
     links = "\n".join(f'          <a href="/{o["slug"]}/">{html.escape(o["nav"])}</a>' for o in PAGES)
-    page = f"""{head('Page not found | Scholar Bridge Tutor', 'This page doesn’t exist. Explore online math and science tutoring for grades 6–12.', SITE + '/404.html', img('photo-1758612214848-04e700d192ce', 1200, 630), schema)}
+    page = f"""{head('Page not found | Bohr Academy', 'This page doesn’t exist. Explore online math and science tutoring for grades 6–12.', SITE + '/404.html', img('photo-1758612214848-04e700d192ce', 1200, 630), schema)}
 <body>
 {header()}
   <main id="main">

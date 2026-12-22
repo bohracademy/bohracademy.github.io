@@ -1,6 +1,6 @@
-# Scholar Bridge Tutor — website
+# Bohr Academy — website
 
-Static site (plain HTML/CSS/JS, no build step) for Scholar Bridge Tutor: live 1:1 math & science tutoring for US students in grades 6–12.
+Static site (plain HTML/CSS/JS, no build step) for Bohr Academy: live 1:1 math & science tutoring for US students in grades 6–12.
 
 ```
 index.html              the page

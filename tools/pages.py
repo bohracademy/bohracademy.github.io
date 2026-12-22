@@ -223,7 +223,7 @@ PAGES += [
     desc="Online math and science tutors from India for US students in grades 6–12. Graduates of IITs, IISERs, NITs and IISc teach live 1:1 in your US time zone, aligned to Common Core, NGSS and AP.",
     eyebrow="Tutors from India · Students in the US",
     h1="Expert tutors from India, <em>teaching US students live.</em>",
-    lede="Scholar Bridge connects US middle and high schoolers with math and science tutors from India’s top institutes — IITs, IISERs, NITs and IISc — in live one-on-one lessons scheduled in your US time zone.",
+    lede="Bohr Academy connects US middle and high schoolers with math and science tutors from India’s top institutes — IITs, IISERs, NITs and IISc — in live one-on-one lessons scheduled in your US time zone.",
     img="photo-1588873281272-14886ba1f737", img_alt="A student in the US on a live video lesson with a tutor", img_pos="50% 50%",
     demo="",
     intro=[
@@ -382,7 +382,7 @@ GUIDE = dict(
 
 ABOUT = dict(
   slug="about",
-  nav="About Scholar Bridge",
-  title="About Scholar Bridge Tutor | Online Math & Science Tutoring for US Students",
-  desc="Scholar Bridge Tutor is an online academy teaching math and science to US students in grades 6–12, with tutors who graduated from IITs, IISERs, NITs and IISc in India.",
+  nav="About Bohr Academy",
+  title="About Bohr Academy | Online Math & Science Tutoring for US Students",
+  desc="Bohr Academy is an online academy teaching math and science to US students in grades 6–12, with tutors who graduated from IITs, IISERs, NITs and IISc in India.",
 )
