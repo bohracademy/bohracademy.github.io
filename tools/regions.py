@@ -99,7 +99,7 @@ CONTENT["uk"] = dict(
         (["A Level Maths — pure, statistics &amp; mechanics", "A Level Further Maths", "AS Level Maths", "Cambridge International A Level", "MAT, TMUA &amp; STEP preparation"],
          ["A Level Physics", "A Level Chemistry", "A Level Biology", "Required practicals &amp; CPAC", "PAT &amp; ESAT preparation"]),
     ],
-    explore=[("/ib-igcse-a-level-tutor/", "IB, IGCSE &amp; A Level tutor"), ("/how-to-choose-best-online-math-science-tutor/", "How to choose an online tutor")],
+    explore=[("/ib-igcse-a-level-tutor/", "IB tutor"), ("/how-to-choose-best-online-math-science-tutor/", "How to choose an online tutor")],
     exams=[
         ("GCSE", "GCSE &amp; IGCSE", "Specification-mapped lessons and past-paper practice for every major board.", ("/ib-igcse-a-level-tutor/", "IGCSE &amp; A Level tutoring"),
          ["*GCSE Maths (Foundation &amp; Higher)", "*GCSE Combined Science", "GCSE Biology · Chemistry · Physics", "Level 2 Further Maths", "*Cambridge IGCSE Maths &amp; Sciences", "Edexcel International GCSE"]),

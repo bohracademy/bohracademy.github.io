@@ -207,7 +207,10 @@
   if (PAGE_REGION === 'us' && location.pathname !== '/' && NAMES[here] && !sessionStorage.getItem('bohr-bar-closed')) {
     const bar = document.createElement('div');
     bar.className = 'region-bar';
-    bar.innerHTML = `<div class="wrap"><span>This page is for US students.</span><a href="/${here}/" data-region-link="${here}">See tutoring for students in ${NAMES[here]} →</a><button type="button" aria-label="Dismiss">&times;</button></div>`;
+    // Same page for their country, if there is one; otherwise their country's home page
+    const alt = document.querySelector(`link[rel="alternate"][hreflang="en-${here === 'uk' ? 'GB' : here.toUpperCase()}"]`);
+    const target = alt ? new URL(alt.href).pathname : `/${here}/`;
+    bar.innerHTML = `<div class="wrap"><span>This page is for US students.</span><a href="${target}" data-region-link="${here}">See tutoring for students in ${NAMES[here]} →</a><button type="button" aria-label="Dismiss">&times;</button></div>`;
     bar.querySelector('button').addEventListener('click', () => { bar.remove(); try { sessionStorage.setItem('bohr-bar-closed', '1'); } catch (_) { /* ignore */ } });
     document.body.prepend(bar);
   }

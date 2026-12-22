@@ -15,16 +15,55 @@ from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from pages import PAGES, GUIDE, ABOUT  # noqa: E402
 from regions import REGIONS, CONTENT, blocks, swaps  # noqa: E402
+from region_pages import REGION_PAGES, US_EQUIV  # noqa: E402
 
 GLOBE = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 ORDER = ["us", "uk", "ca", "au"]
 
 
-def region_switch(current=None):
-    """Country menu for the header. current is a region code, or None on pages for everyone."""
+def path(code, slug):
+    """Site path of a subject page: /slug/ for the US, /uk/slug/ etc. elsewhere."""
+    return f"{REGIONS[code][0]}{slug}/"
+
+
+def region_list(code):
+    """Every subject page for one country, as (page, region)."""
+    return [(p, "us") for p in PAGES] if code == "us" else [(p, code) for p in REGION_PAGES[code]]
+
+
+# Pages that cover the same thing in different countries: equiv key -> {region: path}
+EQUIV = {}
+for _p in PAGES:
+    if _p["slug"] in US_EQUIV:
+        EQUIV.setdefault(US_EQUIV[_p["slug"]], {})["us"] = path("us", _p["slug"])
+for _c, _ps in REGION_PAGES.items():
+    for _p in _ps:
+        if _p.get("equiv"):
+            EQUIV.setdefault(_p["equiv"], {})[_c] = path(_c, _p["slug"])
+
+
+def equiv_of(p, code):
+    key = US_EQUIV.get(p["slug"]) if code == "us" else p.get("equiv")
+    return EQUIV.get(key, {}) if key else {}
+
+
+def alt_links(group):
+    """hreflang links for a set of equivalent pages ({region: path})."""
+    if len(group) < 2:
+        return ""
+    links = [f'<link rel="alternate" hreflang="{REGIONS[c][1]}" href="{SITE}{group[c]}">' for c in ORDER if c in group]
+    if "us" in group:
+        links.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{group["us"]}">')
+    return "\n  ".join(links)
+
+
+def region_switch(current=None, targets=None):
+    """Country menu for the header. current is a region code, or None on pages for everyone.
+    targets maps a region to the page to link to (the same page in that country), if any."""
     label = REGIONS[current][3] if current else "Country"
+    targets = targets or {}
     items = "".join(
-        f'<a href="{REGIONS[c][0]}" data-region-link="{c}" hreflang="{REGIONS[c][1]}"{" aria-current=\"true\"" if c == current else ""}>{REGIONS[c][4]}</a>'
+        f'<a href="{targets.get(c, REGIONS[c][0])}" data-region-link="{c}" hreflang="{REGIONS[c][1]}"{" aria-current=\"true\"" if c == current else ""}>{REGIONS[c][4]}</a>'
         for c in ORDER)
     return (f'<details class="region" data-region-menu><summary aria-label="Choose your country">{GLOBE}<span>{label}</span></summary>'
             f'<div class="region__menu"><p>Tutoring for students in</p>{items}</div></details>')
@@ -71,14 +110,16 @@ WA_SYMBOL = WA_SYMBOL[WA_SYMBOL.index('  <svg width="0" height="0"'):WA_SYMBOL.i
 
 
 def footer(prefix, region=None):
-    """Shared footer. prefix is '' on a home page and '/' elsewhere; region is set on the UK, Canada and Australia home pages."""
+    """Shared footer. prefix is '' on a home page and the home page's path ('/', '/uk/', ...) elsewhere;
+    region is set on UK, Canada and Australia pages."""
     regions_row = " · ".join(f'<a href="{REGIONS[c][0]}" data-region-link="{c}" hreflang="{REGIONS[c][1]}">{REGIONS[c][4]}</a>' for c in ORDER)
     if region:
         c = CONTENT[region]
-        return _footer(prefix, c["footer_tag"], c["footer_meta"],
-                       "\n".join(f'        <a href="#{a}">{t}</a>' for a, t in [("subjects", "Subjects"), ("exams", "Exams &amp; courses"), ("tutors", "Our tutors"), ("how", "How it works")]),
-                       "\n".join(f'        <a href="{u}">{t}</a>' for u, t in c["explore"]) + f'\n        <a href="/{ABOUT["slug"]}/">About Bohr Academy</a>',
-                       regions_row)
+        ps = REGION_PAGES[region]
+        tutoring = "\n".join(f'        <a href="{path(region, p["slug"])}">{html.escape(p["nav"])}</a>' for p in ps if p.get("group") != "more")
+        resources = "\n".join(f'        <a href="{path(region, p["slug"])}">{html.escape(p["nav"])}</a>' for p in ps if p.get("group") == "more")
+        resources += "\n" + "\n".join(f'        <a href="{u}">{t}</a>' for u, t in c["explore"]) + f'\n        <a href="/{ABOUT["slug"]}/">About Bohr Academy</a>'
+        return _footer(prefix, c["footer_tag"], c["footer_meta"], tutoring, resources, regions_row)
     tutoring = "\n".join(f'        <a href="/{p["slug"]}/">{html.escape(p["nav"])}</a>' for p in PAGES if p.get("group") != "more")
     resources = "\n".join(f'        <a href="/{p["slug"]}/">{html.escape(p["nav"])}</a>' for p in [x for x in PAGES if x.get("group") == "more"] + [GUIDE, ABOUT])
     return _footer(prefix, "Live one-on-one online math &amp; science tutoring for US students in grades 6–12, by tutors from IITs, IISERs, NITs and IISc.", "Grades 6–12 · Online", tutoring, resources, regions_row)
@@ -119,20 +160,21 @@ def _footer(prefix, tag, meta, tutoring, resources, regions_row):
   </footer>"""
 
 
-def header(region="us"):
-    links = "\n".join(f'        <a href="/#{a}">{t}</a>' for a, t in [("approach", "Approach"), ("subjects", "Subjects"), ("exams", "Exams"), ("tutors", "Tutors"), ("how", "How it works"), ("faq", "FAQ")])
+def header(region="us", targets=None):
+    home = REGIONS[region][0] if region else "/"
+    links = "\n".join(f'        <a href="{home}#{a}">{t}</a>' for a, t in [("approach", "Approach"), ("subjects", "Subjects"), ("exams", "Exams"), ("tutors", "Tutors"), ("how", "How it works"), ("faq", "FAQ")])
     mlinks = links.replace("        <a", "      <a")
     demo = wa("Hi Bohr Academy! I’d like to book a demo lecture.")
     return f"""  <header class="nav" data-nav>
     <div class="wrap nav__inner">
-      <a href="/" class="brand" aria-label="Bohr Academy, home">
+      <a href="{home}" class="brand" aria-label="Bohr Academy, home">
         {BRAND_SVG.format(bg="currentColor", fg="var(--paper)")}
         <span class="brand__word">Bohr<small>Academy</small></span>
       </a>
       <nav class="nav__links" aria-label="Primary">
 {links}
       </nav>
-      {region_switch(region)}
+      {region_switch(region, targets)}
       <a class="btn btn--ink btn--sm nav__cta" href="{demo}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-menu-btn><span></span><span></span></button>
     </div>
@@ -145,9 +187,11 @@ def header(region="us"):
 
 
 def head(title, desc, url, image, schema, region=None, alternates=False):
+    """alternates: True for the country home pages, or a ready-made string of hreflang links."""
     lang, locale = (REGIONS[region][1], REGIONS[region][2]) if region else ("en", "en_US")
     attr = f' data-region="{region}"' if region else ""
-    alt = ("\n  " + hreflang_links()) if alternates else ""
+    links = hreflang_links() if alternates is True else (alternates or "")
+    alt = ("\n  " + links) if links else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}"{attr}>
 <head>
@@ -185,8 +229,18 @@ def head(title, desc, url, image, schema, region=None, alternates=False):
 ORG_REF = {"@id": f"{SITE}/#organization"}
 
 
-def landing(p):
-    url = f"{SITE}/{p['slug']}/"
+def landing(p, region="us"):
+    home = REGIONS[region][0]
+    url = SITE + path(region, p["slug"])
+    group = equiv_of(p, region)
+    if region == "us":
+        country, audience, facts, level, by = "United States", "Students in grades 6–12", ("6–12", "Grades we teach"), "grade", "grade by grade"
+    else:
+        c = CONTENT[region]
+        facts, level = c["facts"], c["level"]
+        word = "Years" if level.startswith("year") else "grades"
+        country, audience = c["country"], f"{c['audience']} in {word} {facts[0]}"
+        by = "year by year" if level.startswith("year") else "grade by grade"
     title = p["title"]
     h1_text = strip_tags(p["h1"])
     demo_link = wa("Hi Bohr Academy! I’d like to book a demo lecture" + (f" ({p['demo']})." if p["demo"] else "."))
@@ -202,14 +256,14 @@ def landing(p):
                 "description": p["desc"],
                 "url": url,
                 "provider": ORG_REF,
-                "areaServed": {"@type": "Country", "name": "United States"},
-                "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Students in grades 6–12"},
+                "areaServed": {"@type": "Country", "name": country},
+                "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": audience},
                 "availableChannel": {"@type": "ServiceChannel", "serviceUrl": url, "availableLanguage": "English"},
             },
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + home},
                     {"@type": "ListItem", "position": 2, "name": p["nav"], "item": url},
                 ],
             },
@@ -231,19 +285,19 @@ def landing(p):
             <summary>{html.escape(q)}</summary>
             <p>{html.escape(a)}</p>
           </details>""" for i, (q, a) in enumerate(p["faq"]))
-    related = "\n".join(f'          <a href="/{o["slug"]}/">{html.escape(o["nav"])}</a>' for o in PAGES if o is not p)
+    related = "\n".join(f'          <a href="{path(r, o["slug"])}">{html.escape(o["nav"])}</a>' for o, r in region_list(region) if o is not p)
 
-    return f"""{head(title, p['desc'], url, img(p['img'], 1200, 630), schema, region='us')}
+    return f"""{head(title, p['desc'], url, img(p['img'], 1200, 630), schema, region=region, alternates=alt_links(group))}
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-{header('us')}
+{header(region, group)}
 
   <main id="main">
     <section class="lp-hero">
       <div class="wrap lp-hero__grid">
         <div class="hero__copy">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(p['nav'])}</span></nav>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(p['nav'])}</span></nav>
           <p class="eyebrow reveal"><span class="eyebrow__num">§</span> {html.escape(p['eyebrow'])}</p>
           <h1 class="display reveal">{p['h1']}</h1>
           <p class="lede reveal">{p['lede']}</p>
@@ -255,7 +309,7 @@ def landing(p):
             <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">or chat on WhatsApp</a>
           </div>
           <dl class="facts reveal">
-            <div><dt>6–12</dt><dd>Grades we teach</dd></div>
+            <div><dt>{facts[0]}</dt><dd>{facts[1]}</dd></div>
             <div><dt>1:1</dt><dd>Live online lessons</dd></div>
             <div><dt>Top</dt><dd>IITs · IISERs · NITs · IISc</dd></div>
           </dl>
@@ -284,7 +338,7 @@ def landing(p):
       <div class="wrap">
         <header class="section-head">
           <p class="eyebrow reveal"><span class="eyebrow__num">02</span> What we cover</p>
-          <h2 class="h2 reveal">Topics, <em>grade by grade.</em></h2>
+          <h2 class="h2 reveal">Topics, <em>{by}.</em></h2>
           <p class="section-head__aside reveal">Sessions follow your child’s own course, homework and tests. Don’t see a topic? If it’s in their class, we teach it.</p>
         </header>
         <div class="cover">
@@ -299,7 +353,7 @@ def landing(p):
         <header class="section-head section-head--stack">
           <p class="eyebrow reveal"><span class="eyebrow__num">03</span> Questions</p>
           <h2 class="h2 reveal">What parents <em>ask us.</em></h2>
-          <p class="section-head__aside reveal">More questions? <a class="link-under" href="/#faq">See all FAQs</a> or <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">ask on WhatsApp</a>.</p>
+          <p class="section-head__aside reveal">More questions? <a class="link-under" href="{home}#faq">See all FAQs</a> or <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">ask on WhatsApp</a>.</p>
         </header>
         <div class="accordion">
 {faq}
@@ -324,7 +378,7 @@ def landing(p):
         <div class="cta__copy">
           <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__num">→</span> Start here</p>
           <h2 class="cta__title reveal">Your child deserves <em>the best tutors.</em></h2>
-          <p class="cta__lede reveal">Learn from the best: tell us your child’s grade and course, and we’ll match a specialist tutor for a demo lecture at a time that suits you.</p>
+          <p class="cta__lede reveal">Learn from the best: tell us your child’s {level} and course, and we’ll match a specialist tutor for a demo lecture at a time that suits you.</p>
           <div class="cta__actions reveal">
             <a class="btn btn--accent btn--lg" href="{demo_link}" data-demo="{html.escape(p['demo'])}" target="_blank" rel="noopener">Book a demo lecture</a>
             <a class="btn btn--line-light btn--lg" href="https://wa.me/{WA}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg> WhatsApp us</a>
@@ -337,7 +391,7 @@ def landing(p):
     </section>
   </main>
 
-{footer('/')}
+{footer(home, None if region == 'us' else region)}
 
   <a class="wa-float" href="https://wa.me/{WA}?text={quote('Hi Bohr Academy! I’d like to know more about tutoring.')}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
@@ -526,6 +580,9 @@ def llms_txt():
     ]
     lines += [f"- [{p['nav']}]({SITE}/{p['slug']}/): {strip_tags(p['desc'])}" for p in PAGES]
     lines += [f"- [{GUIDE['nav']}]({SITE}/{GUIDE['slug']}/): {GUIDE['desc']}"]
+    for c in ("uk", "au", "ca"):
+        lines += ["", f"## {REGIONS[c][4]}", ""]
+        lines += [f"- [{p['nav']} ({REGIONS[c][3]})]({SITE}{path(c, p['slug'])}): {strip_tags(p['desc'])}" for p in REGION_PAGES[c]]
     return "\n".join(lines) + "\n"
 
 
@@ -559,8 +616,8 @@ def not_found():
 def region_home(code, master):
     """Builds /uk/, /au/ or /ca/ from the finished US home page."""
     c = CONTENT[code]
-    path = REGIONS[code][0]
-    url = SITE + path
+    home = REGIONS[code][0]
+    url = SITE + home
     s = master
     # head
     body = s[s.index("</head>") + len("</head>"):]
@@ -581,7 +638,7 @@ def region_home(code, master):
         s = s[:i] + a + new + s[j:]
     # explore links, footer, country menu
     es, ee = "<!-- EXPLORE:START -->", "<!-- EXPLORE:END -->"
-    links = " ".join(f'<a class="link-under" href="{u}">{t}</a>' for u, t in c["explore"])
+    links = " ".join(f'<a class="link-under" href="{u}">{t}</a>' for u, t in [(path(code, p["slug"]), html.escape(p["nav"])) for p in REGION_PAGES[code]] + c["explore"])
     s = s[:s.index(es) + len(es)] + f'\n        <nav class="explore reveal" aria-label="More from Bohr Academy"><span>Explore</span> {links}</nav>\n        ' + s[s.index(ee):]
     fs, fe = "<!-- FOOTER:START -->", "<!-- FOOTER:END -->"
     s = s[:s.index(fs) + len(fs)] + "\n" + footer("", code) + "\n  " + s[s.index(fe):]
@@ -589,18 +646,19 @@ def region_home(code, master):
     s = s[:s.index(rs) + len(rs)] + region_switch(code) + s[s.index(re_):]
     for old, new in swaps(code):
         s = s.replace(old, new)
-    out = ROOT / path.strip("/") / "index.html"
+    out = ROOT / home.strip("/") / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(s, encoding="utf-8")
     print("wrote", out.relative_to(ROOT))
 
 
 def main():
-    for p in PAGES:
-        out = ROOT / p["slug"] / "index.html"
-        out.parent.mkdir(exist_ok=True)
-        out.write_text(landing(p), encoding="utf-8")
-        print("wrote", out.relative_to(ROOT))
+    for code in ORDER:
+        for p, r in region_list(code):
+            out = ROOT / path(r, p["slug"]).strip("/") / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(landing(p, r), encoding="utf-8")
+            print("wrote", out.relative_to(ROOT))
 
     for page, fn in ((GUIDE, guide), (ABOUT, about)):
         out = ROOT / page["slug"] / "index.html"
@@ -610,7 +668,7 @@ def main():
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
 
-    urls = [(f"{SITE}/", "1.0")] + [(SITE + REGIONS[c][0], "0.9") for c in ("uk", "ca", "au")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES] + [(f"{SITE}/{GUIDE['slug']}/", "0.7"), (f"{SITE}/{ABOUT['slug']}/", "0.6")]
+    urls = [(f"{SITE}/", "1.0")] + [(SITE + REGIONS[c][0], "0.9") for c in ("uk", "ca", "au")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES] + [(SITE + path(c, p["slug"]), "0.8") for c in ("uk", "ca", "au") for p in REGION_PAGES[c]] + [(f"{SITE}/{GUIDE['slug']}/", "0.7"), (f"{SITE}/{ABOUT['slug']}/", "0.6")]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap += [f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for u, pr in urls]
     sitemap.append("</urlset>")
