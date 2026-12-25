@@ -15,7 +15,7 @@ assets/favicon.svg      logo mark
    (org: `bohracademy`).
 2. Upload these files to the repo root (or `git push` them to `main`).
 3. Repo **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)`**.
-4. The site goes live at https://bohracademy.github.io within a minute or two.
+4. The site goes live at https://bohracademy.com (custom domain, DNS at Hostinger; the CNAME file must stay) within a minute or two.
 
 ## Editing
 

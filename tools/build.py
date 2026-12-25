@@ -82,7 +82,7 @@ AUTOSWITCH = """<script>
   </script>"""
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://bohracademy.github.io"
+SITE = "https://bohracademy.com"
 WA = "919144654084"
 TODAY = datetime.date.today().isoformat()
 # Cache-busting version: changes whenever the CSS or JS changes
