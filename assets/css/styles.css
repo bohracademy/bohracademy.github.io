@@ -337,6 +337,9 @@ figure { margin: 0; }
 .cta__title em { color: var(--brass); }
 .cta__lede { color: rgba(245,241,232,.75); font-size: 18px; max-width: 30em; }
 .cta__actions { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.cta__mail { margin-top: 22px; font-size: 15px; color: rgba(245,241,232,.7); }
+.cta__mail a { color: var(--paper); border-bottom: 1px solid rgba(245,241,232,.35); padding-bottom: 1px; transition: border-color .2s; }
+.cta__mail a:hover { border-color: var(--brass); }
 .cta__phone { font-family: var(--mono); font-size: 16px; letter-spacing: .02em; color: rgba(245,241,232,.85); border-bottom: 1px solid rgba(245,241,232,.3); padding-bottom: 3px; }
 .cta__phone:hover { color: #fff; border-color: #fff; }
 .arch--cta { aspect-ratio: 4/5; }

@@ -149,6 +149,7 @@ def _footer(prefix, tag, meta, tutoring, resources, regions_row):
         <p>Contact</p>
         <a href="{wa('Hi Bohr Academy! I’d like to book a demo lecture.')}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
         <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp · +91 91446 54084</a>
+        <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>
         <span>{meta}</span>
       </div>
     </div>
@@ -353,7 +354,7 @@ def landing(p, region="us"):
         <header class="section-head section-head--stack">
           <p class="eyebrow reveal"><span class="eyebrow__num">03</span> Questions</p>
           <h2 class="h2 reveal">What parents <em>ask us.</em></h2>
-          <p class="section-head__aside reveal">More questions? <a class="link-under" href="{home}#faq">See all FAQs</a> or <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">ask on WhatsApp</a>.</p>
+          <p class="section-head__aside reveal">More questions? <a class="link-under" href="{home}#faq">See all FAQs</a>, <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">ask on WhatsApp</a> or email <a class="link-under" href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
         </header>
         <div class="accordion">
 {faq}
@@ -383,6 +384,7 @@ def landing(p, region="us"):
             <a class="btn btn--accent btn--lg" href="{demo_link}" data-demo="{html.escape(p['demo'])}" target="_blank" rel="noopener">Book a demo lecture</a>
             <a class="btn btn--line-light btn--lg" href="https://wa.me/{WA}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg> WhatsApp us</a>
           </div>
+          <p class="cta__mail reveal">Prefer email? Write to us at <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a></p>
         </div>
         <figure class="arch arch--cta reveal">
           <img src="{img('photo-1758521541657-fd70465a5c54', 900)}" alt="A smiling student waving during an online class" loading="lazy" width="900" height="1125">
@@ -427,6 +429,7 @@ def shell(title, desc, url, image, schema, crumb, body):
             <a class="btn btn--accent btn--lg" href="{demo}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
             <a class="btn btn--line-light btn--lg" href="https://wa.me/{WA}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg> WhatsApp us</a>
           </div>
+          <p class="cta__mail reveal">Prefer email? Write to us at <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a></p>
         </div>
         <figure class="arch arch--cta reveal">
           <img src="{img('photo-1758521541657-fd70465a5c54', 900)}" alt="A smiling student waving during an online class" loading="lazy" width="900" height="1125">
@@ -534,7 +537,7 @@ def about():
           <p>Mathematics from pre-algebra to AP Calculus BC and AP Statistics; physical science, biology, chemistry and physics, including Honors and AP courses; the math and science sections of the SAT, ACT and PSAT; and IB, IGCSE and A Level math and sciences. Lessons follow Common Core, NGSS and AP course frameworks and the student’s own schoolwork.</p>
           <p>For UK students we teach KS3, GCSE, IGCSE and A Level maths and sciences for every major exam board; for Australian students, NAPLAN Numeracy and senior maths and sciences for the HSC, VCE, QCE, WACE and SACE; and for Canadian students, provincial math and science courses, AP and IB.</p>
           <h2>How to start</h2>
-          <p>Families begin with a <strong>demo lecture</strong>. Use the “Book a demo lecture” button on any page, or message us on WhatsApp at <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">+91 91446 54084</a>.</p>
+          <p>Families begin with a <strong>demo lecture</strong>. Use the “Book a demo lecture” button on any page, or message us on WhatsApp at <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">+91 91446 54084</a>, or email us at <a class="link-under" href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
           <h2>Quick facts</h2>
           <ul class="facts-list">
             <li><span>Name</span>Bohr Academy</li>
@@ -544,7 +547,7 @@ def about():
             <li><span>Students</span>United States, United Kingdom, Canada and Australia</li>
             <li><span>Format</span>Live, one-on-one, online</li>
             <li><span>Tutors</span>Graduates of various IITs, IISERs and NITs, and IISc</li>
-            <li><span>Contact</span>WhatsApp +91 91446 54084</li>
+            <li><span>Contact</span>WhatsApp +91 91446 54084 · hello@bohracademy.com</li>
           </ul>
         </div>
         <div class="related reveal" style="margin-top:48px">
@@ -567,7 +570,7 @@ def llms_txt():
         "- Levels: grades 6–12 (US, Canada), Years 7–13 (UK), Years 7–12 (Australia)",
         "- Format: live, 1:1, online (Zoom / Google Meet), problems worked by hand on iPad",
         "- Tutors: graduates of various IITs, IISERs and NITs, and the Indian Institute of Science (IISc); subject specialists trained in the curricula they teach",
-        "- How to start: book a demo lecture on the website or message WhatsApp +91 91446 54084",
+        "- How to start: book a demo lecture on the website, message WhatsApp +91 91446 54084 or email hello@bohracademy.com",
         f"- Website: {SITE}/",
         "",
         "## Pages",
@@ -698,6 +701,8 @@ def main():
             node["mainEntity"] = [{"@type": "Question", "name": strip_tags(q), "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}} for q, a in qa]
         if node["@type"] == "EducationalOrganization":
             node["areaServed"] = [{"@type": "Country", "name": REGIONS[c][4]} for c in ORDER]
+            node["email"] = "hello@bohracademy.com"
+            node.setdefault("contactPoint", {})["email"] = "hello@bohracademy.com"
             node["description"] = "Live one-on-one online math and science tutoring for middle and high school students in the United States, United Kingdom, Canada and Australia, taught by graduates of IITs, IISERs, NITs and IISc."
             node["knowsAbout"] = list(dict.fromkeys(node["knowsAbout"] + [k for c in ("uk", "au", "ca") for k in CONTENT[c]["knows"]]))
             node["hasOfferCatalog"]["itemListElement"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["nav"], "url": f"{SITE}/{p['slug']}/"}} for p in PAGES]
