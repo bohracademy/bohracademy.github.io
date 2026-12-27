@@ -40,7 +40,6 @@ PAGES = [
     demo="Physics",
     intro=[
       "Most students who struggle with physics aren’t bad at it — they’ve been asked to memorise formulas without seeing where they come from. Our tutors start from the picture: what’s moving, what’s pushing, where the energy goes. Then the math follows naturally.",
-      "Physics is the heart of the JEE, the exam our IIT and NIT tutors cleared to get where they are, and the core of the research degrees our IISc and IISER tutors hold. They bring that depth to <strong>high school physics</strong>, <strong>Honors physics</strong> and every <strong>AP Physics</strong> course — including the calculus-based AP Physics C.",
     ],
     cover=[
       ("Foundations", ["Motion, speed & acceleration", "Forces & Newton’s laws", "Energy, work & power", "Waves, sound & light", "Simple circuits & magnetism"]),
@@ -49,7 +48,7 @@ PAGES = [
     ],
     exams=["AP Physics 1", "AP Physics 2", "AP Physics C: Mechanics", "AP Physics C: E&M", "ACT Science", "IB Physics", "IGCSE Physics", "A Level Physics", "Physics F=ma", "NY Regents Physics"],
     faq=[
-      ("Which AP Physics course should my child take?", "AP Physics 1 is algebra-based and the usual first course. AP Physics C is calculus-based and suits students taking or finished with calculus. In a demo lecture we can talk through which fits your child."),
+      ("Which AP Physics course should my child take?", "AP Physics 1 is algebra-based and the usual first course. AP Physics C is calculus-based and suits students taking or finished with calculus."),
       ("Can you help with physics lab reports?", "Yes — we help students understand the experiment, analyse their data, draw graphs properly and write clear conclusions. The writing stays your child’s own."),
       ("Do you teach the math needed for physics?", "Always. Algebra, trigonometry, vectors and, for AP Physics C, calculus are taught alongside the physics as they come up."),
     ],
@@ -139,7 +138,7 @@ PAGES = [
     desc="One-on-one online prep for the Digital SAT Math, ACT Math and ACT Science sections, plus PSAT/NMSQT. Strategy, timed practice and targeted review with tutors from IITs, IISERs, NITs & IISc.",
     eyebrow="SAT · ACT · PSAT prep",
     h1="SAT &amp; ACT prep for the <em>math and science sections.</em>",
-    lede="Live one-on-one coaching for Digital SAT Math, ACT Math and ACT Science — from tutors who cleared the JEE, one of the most demanding entrance exams in the world.",
+    lede="Live one-on-one coaching for Digital SAT Math, ACT Math and ACT Science.",
     img="photo-1518133910546-b6c2fb7d79e3", img_alt="Pages of handwritten math practice with a pencil", img_pos="50% 50%",
     demo="SAT Math",
     intro=[
@@ -227,21 +226,18 @@ PAGES += [
     img="photo-1588873281272-14886ba1f737", img_alt="A student in the US on a live video lesson with a tutor", img_pos="50% 50%",
     demo="",
     intro=[
-      "India produces some of the world’s strongest math and science graduates. To earn a place at an <strong>IIT</strong> or <strong>NIT</strong>, students compete in the JEE against well over a million candidates; <strong>IISc</strong> and the <strong>IISERs</strong> are just as selective for the pure sciences. Our tutors are graduates of these institutes — people who spent years doing exactly the kind of problem-solving your child is learning now.",
-      "Being taught from India doesn’t mean being taught an Indian syllabus. Our tutors are trained in the <strong>US curriculum</strong> — Common Core math, NGSS science, Honors and AP courses, SAT and ACT — and they work from your child’s own homework, tests and textbook. Lessons are in clear English, live over Zoom or Google Meet, and scheduled for US afternoons, evenings and weekends in Eastern, Central, Mountain or Pacific time.",
-      "Every family starts with a <strong>demo lecture</strong>, so you can see the teaching for yourself before deciding.",
+      "IITs (Indian Institutes of Technology), IISc (Indian Institute of Science) and NITs (National Institutes of Technology) are among India’s most selective science and engineering institutions. Every tutor we take on is a graduate or current student of one of them.",
+      "Being taught from India doesn’t mean being taught an Indian syllabus. Lessons work from your child’s own homework, tests and textbook. Lessons are in clear English, live over Zoom or Google Meet, and scheduled for US afternoons, evenings and weekends in Eastern, Central, Mountain or Pacific time.",
     ],
     cover=[
-      ("Who teaches", ["Graduates of IITs, IISERs, NITs & IISc", "Subject specialists in math, physics, chemistry or biology", "Screened through a live demo lesson", "Clear, patient spoken English"]),
+      ("Who teaches", ["Graduates or current students of an IIT, IISc or NIT"]),
       ("What they teach", ["Grades 6–12 math, from pre-algebra to AP Calculus", "Physical science, biology, chemistry & physics", "Honors & AP courses", "SAT Math, ACT Math & ACT Science"]),
-      ("How it works for US families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled in ET, CT, MT or PT", "Built on your child’s own schoolwork", "Book a demo lecture first"]),
+      ("How it works for US families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled in ET, CT, MT or PT", "Built on your child’s own schoolwork"]),
     ],
     exams=["Common Core Math", "NGSS Science", "Honors courses", "AP Calculus", "AP Physics", "AP Chemistry", "AP Biology", "SAT Math", "ACT Math", "ACT Science", "IB · IGCSE · A Level"],
     faq=[
-      ("Are the tutors based in India?", "Yes. Our tutors are graduates of IITs, IISERs, NITs and IISc and teach online from India, at times that suit US families."),
+      ("Are the tutors based in India?", "Yes. Every tutor we take on is a graduate or current student of an IIT, IISc or NIT, and teaches online from India."),
       ("Will the time difference be a problem?", "No. Sessions are scheduled in your local US time zone, after school, in the evening or at weekends. Our tutors work around US hours."),
-      ("Do Indian tutors know the US curriculum?", "Ours are trained in it: Common Core, NGSS, Honors and AP frameworks, SAT and ACT. Lessons follow your child’s own class materials."),
-      ("Is the teaching in English?", "Yes. All lessons are in clear English, and tutors are selected partly for how clearly and patiently they explain."),
     ],
   ),
   dict(
@@ -293,7 +289,7 @@ PAGES += [
     ],
     exams=["AP Calculus AB", "AP Calculus BC", "AP Precalculus", "IB Math AA HL", "A Level Further Maths", "SAT Math", "ACT Math"],
     faq=[
-      ("Should my child take AP Calculus AB or BC?", "BC covers everything in AB plus series and more advanced integration, at a faster pace. Students strong in precalculus often do well in BC; we can help you decide in a demo lecture."),
+      ("Should my child take AP Calculus AB or BC?", "BC covers everything in AB plus series and more advanced integration, at a faster pace. Students strong in precalculus often do well in BC."),
       ("Can you help if my child’s algebra is the real problem?", "Yes. Many calculus mistakes are algebra or trigonometry mistakes. We fix those alongside the calculus."),
       ("Do you practise AP Calculus free-response questions?", "Yes, using released exams, with a focus on showing work and justification the way AP graders expect."),
     ],
@@ -321,7 +317,7 @@ PAGES += [
     ],
     exams=["Common Core Math 6–8", "NGSS Middle School Science", "State tests", "Pre-Algebra", "Algebra 1", "SSAT & ISEE Quantitative", "SHSAT Math", "MATHCOUNTS", "AMC 8"],
     faq=[
-      ("Is online tutoring effective for an 11- or 12-year-old?", "Yes, when it’s one-on-one and interactive. Our tutors keep younger students talking and writing, not just listening."),
+      ("Is online tutoring effective for an 11- or 12-year-old?", "Yes, when it’s one-on-one and interactive."),
       ("Can you help my child get into accelerated math?", "Yes. We can teach ahead in pre-algebra and Algebra 1 and prepare for placement tests."),
       ("Do you prepare for SSAT, ISEE or SHSAT?", "Yes, for the quantitative and math sections."),
     ],

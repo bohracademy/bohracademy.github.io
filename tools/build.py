@@ -83,15 +83,12 @@ AUTOSWITCH = """<script>
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://bohracademy.com"
-WA = "919144654084"
 TODAY = datetime.date.today().isoformat()
 # Cache-busting version: changes whenever the CSS or JS changes
 V = hashlib.sha1((ROOT / "assets/css/styles.css").read_bytes() + (ROOT / "assets/js/main.js").read_bytes()).hexdigest()[:8]
 FONTS = "https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
 
 
-def wa(text):
-    return f"https://wa.me/{WA}?text={quote(text)}"
 
 
 def img(pid, w, h=None):
@@ -147,8 +144,6 @@ def _footer(prefix, tag, meta, tutoring, resources, regions_row):
       </nav>
       <div class="footer__col">
         <p>Contact</p>
-        <a href="{wa('Hi Bohr Academy! I’d like to book a demo lecture.')}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
-        <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp · +91 91446 54084</a>
         <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>
         <span>{meta}</span>
       </div>
@@ -163,9 +158,8 @@ def _footer(prefix, tag, meta, tutoring, resources, regions_row):
 
 def header(region="us", targets=None):
     home = REGIONS[region][0] if region else "/"
-    links = "\n".join(f'        <a href="{home}#{a}">{t}</a>' for a, t in [("approach", "Approach"), ("subjects", "Subjects"), ("exams", "Exams"), ("tutors", "Tutors"), ("how", "How it works"), ("faq", "FAQ")])
+    links = "\n".join(f'        <a href="{home}#{a}">{t}</a>' for a, t in [("approach", "Approach"), ("subjects", "Subjects"), ("exams", "Exams"), ("tutors", "Tutors"), ("faq", "FAQ")])
     mlinks = links.replace("        <a", "      <a")
-    demo = wa("Hi Bohr Academy! I’d like to book a demo lecture.")
     return f"""  <header class="nav" data-nav>
     <div class="wrap nav__inner">
       <a href="{home}" class="brand" aria-label="Bohr Academy, home">
@@ -176,13 +170,12 @@ def header(region="us", targets=None):
 {links}
       </nav>
       {region_switch(region, targets)}
-      <a class="btn btn--ink btn--sm nav__cta" href="{demo}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
+      <a class="btn btn--ink btn--sm nav__cta" href="mailto:hello@bohracademy.com">Email us</a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-menu-btn><span></span><span></span></button>
     </div>
     <div class="mobile-menu" data-menu>
 {mlinks}
-      <a class="btn btn--accent" href="{demo}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
-      <a class="btn btn--line" href="https://wa.me/{WA}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn btn--accent" href="mailto:hello@bohracademy.com">Email us</a>
     </div>
   </header>"""
 
@@ -244,7 +237,6 @@ def landing(p, region="us"):
         by = "year by year" if level.startswith("year") else "grade by grade"
     title = p["title"]
     h1_text = strip_tags(p["h1"])
-    demo_link = wa("Hi Bohr Academy! I’d like to book a demo lecture" + (f" ({p['demo']})." if p["demo"] else "."))
     how = p.get("how") or f"How we teach <em>{html.escape(p['nav'].replace('Online ', '').replace(' tutor', '').strip())}.</em>"
     schema = {
         "@context": "https://schema.org",
@@ -303,11 +295,10 @@ def landing(p, region="us"):
           <h1 class="display reveal">{p['h1']}</h1>
           <p class="lede reveal">{p['lede']}</p>
           <div class="hero__actions reveal">
-            <a class="btn btn--accent btn--lg" href="{demo_link}" data-demo="{html.escape(p['demo'])}" target="_blank" rel="noopener">
-              Book a demo lecture
+            <a class="btn btn--accent btn--lg" href="mailto:hello@bohracademy.com">
+              Email us
               <svg class="ico ico--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">or chat on WhatsApp</a>
           </div>
           <dl class="facts reveal">
             <div><dt>{facts[0]}</dt><dd>{facts[1]}</dd></div>
@@ -354,7 +345,7 @@ def landing(p, region="us"):
         <header class="section-head section-head--stack">
           <p class="eyebrow reveal"><span class="eyebrow__num">03</span> Questions</p>
           <h2 class="h2 reveal">What parents <em>ask us.</em></h2>
-          <p class="section-head__aside reveal">More questions? <a class="link-under" href="{home}#faq">See all FAQs</a>, <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">ask on WhatsApp</a> or email <a class="link-under" href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
+          <p class="section-head__aside reveal">More questions? <a class="link-under" href="{home}#faq">See all FAQs</a>, or email us at <a class="link-under" href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
         </header>
         <div class="accordion">
 {faq}
@@ -378,13 +369,11 @@ def landing(p, region="us"):
       <div class="wrap cta__inner">
         <div class="cta__copy">
           <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__num">→</span> Start here</p>
-          <h2 class="cta__title reveal">Your child deserves <em>the best tutors.</em></h2>
-          <p class="cta__lede reveal">Learn from the best: tell us your child’s {level} and course, and we’ll match a specialist tutor for a demo lecture at a time that suits you.</p>
+          <h2 class="cta__title reveal">Questions about lessons?</h2>
+          <p class="cta__lede reveal">Parents and guardians can email us at <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
           <div class="cta__actions reveal">
-            <a class="btn btn--accent btn--lg" href="{demo_link}" data-demo="{html.escape(p['demo'])}" target="_blank" rel="noopener">Book a demo lecture</a>
-            <a class="btn btn--line-light btn--lg" href="https://wa.me/{WA}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg> WhatsApp us</a>
+            <a class="btn btn--accent btn--lg" href="mailto:hello@bohracademy.com">Email us</a>
           </div>
-          <p class="cta__mail reveal">Prefer email? Write to us at <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a></p>
         </div>
         <figure class="arch arch--cta reveal">
           <img src="{img('photo-1758521541657-fd70465a5c54', 900)}" alt="A smiling student waving during an online class" loading="lazy" width="900" height="1125">
@@ -395,10 +384,6 @@ def landing(p, region="us"):
 
 {footer(home, None if region == 'us' else region)}
 
-  <a class="wa-float" href="https://wa.me/{WA}?text={quote('Hi Bohr Academy! I’d like to know more about tutoring.')}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
-    <span>Chat with us</span>
-  </a>
 
 {WA_SYMBOL}
   <script src="/assets/js/main.js?v={V}" defer></script>
@@ -409,7 +394,6 @@ def landing(p, region="us"):
 
 def shell(title, desc, url, image, schema, crumb, body):
     """Simple page: header, breadcrumb hero area, body, CTA, footer."""
-    demo = wa("Hi Bohr Academy! I’d like to book a demo lecture.")
     return f"""{head(title, desc, url, image, schema)}
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -423,13 +407,11 @@ def shell(title, desc, url, image, schema, crumb, body):
       <div class="wrap cta__inner">
         <div class="cta__copy">
           <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__num">→</span> Start here</p>
-          <h2 class="cta__title reveal">Your child deserves <em>the best tutors.</em></h2>
-          <p class="cta__lede reveal">Learn from the best: tell us your child’s grade and course, and we’ll match a specialist tutor for a demo lecture at a time that suits you.</p>
+          <h2 class="cta__title reveal">Questions about lessons?</h2>
+          <p class="cta__lede reveal">Parents and guardians can email us at <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
           <div class="cta__actions reveal">
-            <a class="btn btn--accent btn--lg" href="{demo}" data-demo target="_blank" rel="noopener">Book a demo lecture</a>
-            <a class="btn btn--line-light btn--lg" href="https://wa.me/{WA}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg> WhatsApp us</a>
+            <a class="btn btn--accent btn--lg" href="mailto:hello@bohracademy.com">Email us</a>
           </div>
-          <p class="cta__mail reveal">Prefer email? Write to us at <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a></p>
         </div>
         <figure class="arch arch--cta reveal">
           <img src="{img('photo-1758521541657-fd70465a5c54', 900)}" alt="A smiling student waving during an online class" loading="lazy" width="900" height="1125">
@@ -440,10 +422,6 @@ def shell(title, desc, url, image, schema, crumb, body):
 
 {footer('/')}
 
-  <a class="wa-float" href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
-    <span>Chat with us</span>
-  </a>
 
 {WA_SYMBOL}
   <script src="/assets/js/main.js?v={V}" defer></script>
@@ -492,7 +470,7 @@ def guide():
         <div class="article__body prose">
 {secs}
           <h2>How Bohr Academy approaches it</h2>
-          <p>We built Bohr Academy around this checklist: subject-specialist tutors who graduated from IITs, IISERs, NITs and IISc; live one-on-one lessons worked by hand on iPad; teaching that follows your child’s own US curriculum; short updates for parents; scheduling in your US time zone; and a demo lecture before you commit. See our <a class="link-under" href="/online-math-tutor/">online math tutoring</a> and <a class="link-under" href="/online-science-tutor/">online science tutoring</a>.</p>
+          <p>Bohr Academy offers live one-on-one online tutoring in math and science. Every tutor we take on is a graduate or current student of an IIT, IISc or NIT. See our <a class="link-under" href="/online-math-tutor/">online math tutoring</a> and <a class="link-under" href="/online-science-tutor/">online science tutoring</a>.</p>
         </div>
       </div>
     </article>
@@ -532,12 +510,12 @@ def about():
           <h2>What we do</h2>
           <p><strong>Bohr Academy</strong> provides live, one-on-one online tutoring in <strong>math and science</strong> for <strong>middle and high school students</strong> in the <a class="link-under" href="/">United States</a>, the <a class="link-under" href="/uk/">United Kingdom</a>, <a class="link-under" href="/ca/">Canada</a> and <a class="link-under" href="/au/">Australia</a>. Lessons take place over Zoom or Google Meet, with tutors working every problem by hand on an iPad, and are scheduled in the family’s local time zone.</p>
           <h2>Who teaches</h2>
-          <p>Our tutors are graduates of <strong>India’s leading science and engineering institutes</strong>: Indian Institutes of Technology (IITs), Indian Institutes of Science Education and Research (IISERs) and National Institutes of Technology (NITs), and the Indian Institute of Science (IISc). Each tutor teaches only the subject they studied in depth, is trained in the curricula they teach, and passes a live demo lesson before teaching with us.</p>
+          <p>Every tutor we take on is a graduate or current student of an IIT, IISc or NIT. IITs (Indian Institutes of Technology), IISc (Indian Institute of Science) and NITs (National Institutes of Technology) are among India’s most selective science and engineering institutions. The IITs, IISc and NITs are named only to describe where our tutors studied; they aren’t affiliated with, and don’t endorse, Bohr Academy.</p>
           <h2>What we teach</h2>
           <p>Mathematics from pre-algebra to AP Calculus BC and AP Statistics; physical science, biology, chemistry and physics, including Honors and AP courses; the math and science sections of the SAT, ACT and PSAT; and IB, IGCSE and A Level math and sciences. Lessons follow Common Core, NGSS and AP course frameworks and the student’s own schoolwork.</p>
           <p>For UK students we teach KS3, GCSE, IGCSE and A Level maths and sciences for every major exam board; for Australian students, NAPLAN Numeracy and senior maths and sciences for the HSC, VCE, QCE, WACE and SACE; and for Canadian students, provincial math and science courses, AP and IB.</p>
           <h2>How to start</h2>
-          <p>Families begin with a <strong>demo lecture</strong>. Use the “Book a demo lecture” button on any page, or message us on WhatsApp at <a class="link-under" href="https://wa.me/{WA}" target="_blank" rel="noopener">+91 91446 54084</a>, or email us at <a class="link-under" href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
+          <p>Parents and guardians can email us at <a class="link-under" href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
           <h2>Quick facts</h2>
           <ul class="facts-list">
             <li><span>Name</span>Bohr Academy</li>
@@ -546,8 +524,8 @@ def about():
             <li><span>Levels</span>Grades 6–12 (US, Canada) · Years 7–13 (UK) · Years 7–12 (Australia)</li>
             <li><span>Students</span>United States, United Kingdom, Canada and Australia</li>
             <li><span>Format</span>Live, one-on-one, online</li>
-            <li><span>Tutors</span>Graduates of various IITs, IISERs and NITs, and IISc</li>
-            <li><span>Contact</span>WhatsApp +91 91446 54084 · hello@bohracademy.com</li>
+            <li><span>Tutors</span>Graduates or current students of an IIT, IISc or NIT</li>
+            <li><span>Contact</span>hello@bohracademy.com</li>
           </ul>
         </div>
         <div class="related reveal" style="margin-top:48px">
@@ -569,8 +547,8 @@ def llms_txt():
         "- Subjects: mathematics and science only (math, physics, chemistry, biology, middle-school science)",
         "- Levels: grades 6–12 (US, Canada), Years 7–13 (UK), Years 7–12 (Australia)",
         "- Format: live, 1:1, online (Zoom / Google Meet), problems worked by hand on iPad",
-        "- Tutors: graduates of various IITs, IISERs and NITs, and the Indian Institute of Science (IISc); subject specialists trained in the curricula they teach",
-        "- How to start: book a demo lecture on the website, message WhatsApp +91 91446 54084 or email hello@bohracademy.com",
+        "- Tutors: every tutor we take on is a graduate or current student of an IIT, IISc or NIT",
+        "- Contact: hello@bohracademy.com (for parents and guardians)",
         f"- Website: {SITE}/",
         "",
         "## Pages",

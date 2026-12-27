@@ -55,7 +55,7 @@ REGION_PAGES["uk"] = [
     faq=[
       ("Can you help my child move from Foundation to Higher tier?", "Yes. We work through the Higher-only topics — such as quadratics, surds, vectors and circle theorems — and build the algebra underneath them, so your child can sit the tier that gives them the best chance of a grade 6 or above."),
       ("Do you teach to my child’s exam board?", "Yes. We use the exact specification and past papers for your child’s board, whether that’s AQA, Edexcel, OCR, WJEC/Eduqas or Cambridge."),
-      ("My child is aiming for maths at a top university. Can you help?", "Yes. Our tutors teach A Level Further Maths and prepare students for MAT, TMUA and STEP — the same kind of hard problem-solving they trained on for the JEE."),
+      ("My child is aiming for maths at a top university. Can you help?", "Yes. Our tutors teach A Level Further Maths and prepare students for MAT, TMUA and STEP."),
     ],
   ),
   page("physics",
@@ -68,7 +68,6 @@ REGION_PAGES["uk"] = [
     demo="Physics",
     intro=[
       "Most students who struggle with physics aren’t bad at it — they’ve been asked to memorise equations without seeing where they come from. Our tutors start from the picture: what’s moving, what’s pushing, where the energy goes. Then the maths follows naturally, from <em>s = ut + ½at²</em> to the equations on the A Level data sheet.",
-      "Physics is the heart of the JEE, the exam our IIT and NIT tutors cleared to get where they are. They bring that depth to <strong>GCSE Physics</strong> and <strong>Combined Science</strong>, <strong>IGCSE</strong> and <strong>A Level Physics</strong> for every major board — including the required practicals, the 6-mark questions and the calculations that cost the most marks.",
     ],
     cover=[
       ("KS3", ["Forces & motion", "Energy stores & transfers", "Waves, sound & light", "Electricity & magnetism", "Space physics"]),
@@ -163,7 +162,7 @@ REGION_PAGES["uk"] = [
     lede=f"One-on-one A Level lessons in maths and the sciences, for sixth-form students aiming high — taught by tutors from {TUTORS}.",
     demo="A Level / AS Level",
     intro=[
-      "The step up from GCSE to A Level is the biggest jump in school. Topics move faster, the maths gets harder and exam questions expect students to combine ideas in unfamiliar ways. Our tutors have been through some of the most demanding exams anywhere, and they teach students how to think through a problem they haven’t seen before.",
+      "The step up from GCSE to A Level is the biggest jump in school. Topics move faster, the maths gets harder and exam questions expect students to combine ideas in unfamiliar ways.",
       "We teach <strong>A Level Maths</strong> and <strong>Further Maths</strong>, <strong>Physics</strong>, <strong>Chemistry</strong> and <strong>Biology</strong> for AQA, Edexcel and OCR, as well as Cambridge International AS and A Level. For students applying to competitive courses, we also prepare for <strong>MAT</strong>, <strong>TMUA</strong>, <strong>STEP</strong>, <strong>PAT</strong> and <strong>ESAT</strong>.",
     ],
     cover=[
@@ -200,7 +199,6 @@ REGION_PAGES["uk"] = [
     faq=[
       ("Is KS3 too early for tutoring?", "Not at all. Fixing gaps in Years 7–9 is much easier than in Year 11, and confidence built early carries into GCSE."),
       ("My child is ahead. Can you stretch them?", "Yes. We teach ahead of the school course and prepare students for UKMT challenges."),
-      ("How long are lessons for younger students?", "We usually recommend shorter lessons for Years 7 and 8 and agree the length with you after the demo lecture."),
     ],
   ),
   page("india",
@@ -213,20 +211,18 @@ REGION_PAGES["uk"] = [
     lede=f"Bohr Academy connects UK secondary and sixth-form students with maths and science tutors from India’s top institutes — {TUTORS} — in live one-on-one lessons in UK time.",
     demo="",
     intro=[
-      "India produces some of the world’s strongest maths and science graduates. To earn a place at an <strong>IIT</strong> or <strong>NIT</strong>, students compete in the JEE against well over a million candidates; <strong>IISc</strong> and the <strong>IISERs</strong> are just as selective for the pure sciences. Our tutors are graduates of these institutes.",
+      "IITs (Indian Institutes of Technology), IISc (Indian Institute of Science) and NITs (National Institutes of Technology) are among India’s most selective science and engineering institutions. Every tutor we take on is a graduate or current student of one of them.",
       "Being taught from India doesn’t mean being taught an Indian syllabus. Our tutors teach the <strong>UK curriculum</strong> — KS3, GCSE and A Level specifications from AQA, Edexcel, OCR and WJEC, and Cambridge IGCSE — and work from your child’s own homework, mocks and past papers. Lessons are in clear English, live over Zoom or Google Meet, and scheduled in UK time.",
-      "Every family starts with a <strong>demo lecture</strong>, so you can see the teaching for yourself before deciding.",
     ],
     cover=[
-      ("Who teaches", ["Graduates of IITs, IISERs, NITs & IISc", "Subject specialists in maths, physics, chemistry or biology", "Screened through a live demo lesson", "Clear, patient spoken English"]),
+      ("Who teaches", ["Graduates or current students of an IIT, IISc or NIT"]),
       ("What they teach", ["KS3 maths & science", "GCSE & IGCSE maths and sciences", "A Level Maths, Further Maths & sciences", "MAT, TMUA, STEP & PAT"]),
-      ("How it works for UK families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled in UK time (GMT / BST)", "Built on your child’s exam board", "Book a demo lecture first"]),
+      ("How it works for UK families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled in UK time (GMT / BST)", "Built on your child’s exam board"]),
     ],
     exams=["KS3", "GCSE Maths", "GCSE Sciences", "IGCSE", "A Level Maths", "A Level Further Maths", "A Level Physics", "A Level Chemistry", "A Level Biology"],
     faq=[
-      ("Are the tutors based in India?", "Yes. Our tutors are graduates of IITs, IISERs, NITs and IISc and teach online from India, at times that suit UK families."),
+      ("Are the tutors based in India?", "Yes. Every tutor we take on is a graduate or current student of an IIT, IISc or NIT, and teaches online from India."),
       ("Will the time difference be a problem?", "No. India is 4½ to 5½ hours ahead of the UK, and lessons are scheduled after school, in the evening or at weekends, UK time."),
-      ("Do Indian tutors know GCSE and A Level?", "Ours teach them: we work to your child’s exam board specification, mark schemes and past papers."),
     ],
   ),
 ]
@@ -252,7 +248,7 @@ REGION_PAGES["au"] = [
     ],
     exams=["NAPLAN Numeracy", "HSC Mathematics Standard", "HSC Mathematics Advanced", "HSC Extension 1", "HSC Extension 2", "VCE Mathematical Methods", "VCE Specialist Mathematics", "QCE Mathematical Methods", "WACE Mathematics Methods", "SACE Mathematical Methods", "IB Math", "Australian Mathematics Competition"],
     faq=[
-      ("Which senior maths course should my child choose?", "It depends on their strengths and plans after school. In a demo lecture we can look at where your child is and talk through the options in your state."),
+      ("Which senior maths course should my child choose?", "It depends on their strengths and plans after school."),
       ("Can you help with assessment tasks and SACs?", "We help students understand the maths and prepare thoroughly. Work that is submitted for assessment stays your child’s own."),
       ("Is the time difference a problem?", "No. India is only 2½ to 5½ hours behind Australia, so after-school lessons are easy to schedule."),
     ],
@@ -267,7 +263,6 @@ REGION_PAGES["au"] = [
     demo="Physics",
     intro=[
       "Most students who struggle with physics aren’t bad at it — they’ve been asked to memorise equations without seeing where they come from. Our tutors start from the picture: what’s moving, what’s pushing, where the energy goes. Then the maths follows naturally.",
-      "Physics is the heart of the JEE, the exam our IIT and NIT tutors cleared to get where they are. They bring that depth to senior <strong>Physics</strong> for the <strong>HSC</strong>, <strong>VCE</strong>, <strong>QCE</strong>, <strong>WACE</strong>, <strong>SACE</strong> and <strong>IB</strong> — from kinematics and dynamics to electromagnetism, light and the atom.",
     ],
     cover=[
       ("Years 7–10 science", ["Forces & motion", "Energy transfer & conservation", "Waves, sound & light", "Electric circuits", "Earth & space"]),
@@ -372,7 +367,7 @@ REGION_PAGES["au"] = [
     ],
     exams=["VCE General Mathematics", "VCE Mathematical Methods", "VCE Specialist Mathematics", "VCE Physics", "VCE Chemistry", "VCE Biology", "ATAR"],
     faq=[
-      ("Should my child take Methods, Specialist or General Maths?", "It depends on their strengths and plans. In a demo lecture we can look at where your child is and talk through the options."),
+      ("Should my child take Methods, Specialist or General Maths?", "It depends on their strengths and plans."),
       ("Can you help with SACs?", "We help students understand the content and prepare thoroughly for SACs. Work submitted for assessment stays your child’s own."),
       ("Do you prepare students for the CAS-active exam?", "Yes. We practise the kinds of questions on both papers and how to use technology efficiently where it’s allowed."),
     ],
@@ -399,7 +394,6 @@ REGION_PAGES["au"] = [
     faq=[
       ("Can you prepare my child for NAPLAN?", "Yes. We cover the numeracy skills tested in Years 7 and 9 and practise the question style, without making it the whole focus of learning."),
       ("My child is ahead. Can you stretch them?", "Yes. We teach ahead of the school course and prepare students for competitions like the Australian Mathematics Competition."),
-      ("How long are lessons for younger students?", "We usually recommend shorter lessons for Years 7 and 8 and agree the length with you after the demo lecture."),
     ],
   ),
   page("india",
@@ -412,20 +406,18 @@ REGION_PAGES["au"] = [
     lede=f"Bohr Academy connects Australian high school students with maths and science tutors from India’s top institutes — {TUTORS} — in live one-on-one lessons at times that suit you.",
     demo="",
     intro=[
-      "India produces some of the world’s strongest maths and science graduates. To earn a place at an <strong>IIT</strong> or <strong>NIT</strong>, students compete in the JEE against well over a million candidates; <strong>IISc</strong> and the <strong>IISERs</strong> are just as selective for the pure sciences. Our tutors are graduates of these institutes.",
+      "IITs (Indian Institutes of Technology), IISc (Indian Institute of Science) and NITs (National Institutes of Technology) are among India’s most selective science and engineering institutions. Every tutor we take on is a graduate or current student of one of them.",
       "Being taught from India doesn’t mean being taught an Indian syllabus. Our tutors teach the <strong>Australian Curriculum</strong> and your state’s senior course — HSC, VCE, QCE, WACE or SACE — working from your child’s own homework and assessments. And because India is only 2½ to 5½ hours behind Australia, after-school lessons are easy to arrange.",
-      "Every family starts with a <strong>demo lecture</strong>, so you can see the teaching for yourself before deciding.",
     ],
     cover=[
-      ("Who teaches", ["Graduates of IITs, IISERs, NITs & IISc", "Subject specialists in maths, physics, chemistry or biology", "Screened through a live demo lesson", "Clear, patient spoken English"]),
+      ("Who teaches", ["Graduates or current students of an IIT, IISc or NIT"]),
       ("What they teach", ["Years 7–10 maths & science", "NAPLAN Numeracy", "Senior maths for every state", "Physics, Chemistry & Biology"]),
-      ("How it works for Australian families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled in your Australian time zone", "Built on your child’s own course", "Book a demo lecture first"]),
+      ("How it works for Australian families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled in your Australian time zone", "Built on your child’s own course"]),
     ],
     exams=["NAPLAN", "HSC", "VCE", "QCE", "WACE", "SACE", "IB", "ATAR"],
     faq=[
-      ("Are the tutors based in India?", "Yes. Our tutors are graduates of IITs, IISERs, NITs and IISc and teach online from India."),
+      ("Are the tutors based in India?", "Yes. Every tutor we take on is a graduate or current student of an IIT, IISc or NIT, and teaches online from India."),
       ("Will the time difference be a problem?", "Not at all — India is only 2½ to 5½ hours behind Australian time, so after-school and evening lessons fit easily."),
-      ("Do Indian tutors know the Australian curriculum?", "Ours teach it: the Australian Curriculum and the HSC, VCE, QCE, WACE and SACE senior courses."),
     ],
   ),
 ]
@@ -466,7 +458,6 @@ REGION_PAGES["ca"] = [
     demo="Physics",
     intro=[
       "Most students who struggle with physics aren’t bad at it — they’ve been asked to memorise formulas without seeing where they come from. Our tutors start from the picture: what’s moving, what’s pushing, where the energy goes. Then the math follows naturally.",
-      "Physics is the heart of the JEE, the exam our IIT and NIT tutors cleared to get where they are. They bring that depth to <strong>Ontario SPH3U and SPH4U</strong>, <strong>BC Physics 11 and 12</strong>, <strong>Alberta Physics 20 and 30</strong>, and <strong>AP</strong> and <strong>IB Physics</strong>.",
     ],
     cover=[
       ("Grades 9–10 science", ["Electricity", "Motion", "Light & optics", "Energy", "Scientific investigation"]),
@@ -548,7 +539,7 @@ REGION_PAGES["ca"] = [
     exams=["MTH1W", "MPM2D", "MCR3U", "MHF4U", "MCV4U", "MDM4U", "SPH4U", "SCH4U", "SBI4U", "EQAO Grade 9 Math"],
     faq=[
       ("Can you help my child raise their grade 12 marks for university applications?", "Yes. We focus on the units and question types where your child is losing marks, and prepare them well ahead of tests and the final exam."),
-      ("Should my child take MCV4U and MHF4U at the same time?", "Many schools recommend MHF4U first or alongside. In a demo lecture we can talk through what suits your child."),
+      ("Should my child take MCV4U and MHF4U at the same time?", "Many schools recommend MHF4U first or alongside."),
       ("Do you prepare for the EQAO Grade 9 Math assessment?", "Yes, as part of teaching the grade 9 course properly."),
     ],
   ),
@@ -586,20 +577,18 @@ REGION_PAGES["ca"] = [
     lede=f"Bohr Academy connects Canadian middle and high school students with math and science tutors from India’s top institutes — {TUTORS} — in live one-on-one lessons in your time zone.",
     demo="",
     intro=[
-      "India produces some of the world’s strongest math and science graduates. To earn a place at an <strong>IIT</strong> or <strong>NIT</strong>, students compete in the JEE against well over a million candidates; <strong>IISc</strong> and the <strong>IISERs</strong> are just as selective for the pure sciences. Our tutors are graduates of these institutes.",
+      "IITs (Indian Institutes of Technology), IISc (Indian Institute of Science) and NITs (National Institutes of Technology) are among India’s most selective science and engineering institutions. Every tutor we take on is a graduate or current student of one of them.",
       "Being taught from India doesn’t mean being taught an Indian syllabus. Our tutors teach your <strong>provincial curriculum</strong> — Ontario, BC, Alberta and others — plus AP and IB, working from your child’s own homework, tests and textbook. Lessons are in clear English, live over Zoom or Google Meet, and scheduled in your time zone.",
-      "Every family starts with a <strong>demo lecture</strong>, so you can see the teaching for yourself before deciding.",
     ],
     cover=[
-      ("Who teaches", ["Graduates of IITs, IISERs, NITs & IISc", "Subject specialists in math, physics, chemistry or biology", "Screened through a live demo lesson", "Clear, patient spoken English"]),
+      ("Who teaches", ["Graduates or current students of an IIT, IISc or NIT"]),
       ("What they teach", ["Grades 6–12 math", "General science, physics, chemistry & biology", "Ontario, BC & Alberta courses", "AP, IB, SAT & ACT"]),
-      ("How it works for Canadian families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled from Pacific to Atlantic time", "Built on your child’s own course", "Book a demo lecture first"]),
+      ("How it works for Canadian families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled from Pacific to Atlantic time", "Built on your child’s own course"]),
     ],
     exams=["Ontario courses", "BC courses", "Alberta Diploma Exams", "AP", "IB", "SAT Math", "Waterloo CEMC contests"],
     faq=[
-      ("Are the tutors based in India?", "Yes. Our tutors are graduates of IITs, IISERs, NITs and IISc and teach online from India, at times that suit Canadian families."),
+      ("Are the tutors based in India?", "Yes. Every tutor we take on is a graduate or current student of an IIT, IISc or NIT, and teaches online from India."),
       ("Will the time difference be a problem?", "No. Lessons are scheduled after school, in the evening or at weekends in your local time zone."),
-      ("Do Indian tutors know the Canadian curriculum?", "Ours teach it: Ontario, BC and Alberta courses, plus AP and IB, using your child’s own materials."),
     ],
   ),
 ]
