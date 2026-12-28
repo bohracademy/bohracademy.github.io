@@ -63,7 +63,7 @@
   const PAGE_REGION = document.documentElement.dataset.region; // unset on pages for every country
 
   // ---------- Country menu ----------
-  // Remember an explicit choice so the home page stops auto-switching
+  // Remember an explicit choice so the country bar follows the visitor's choice
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-region-link]');
     if (a) { try { localStorage.setItem('bohr-region', a.dataset.regionLink); } catch (_) { /* private mode */ } }
@@ -86,7 +86,7 @@
   }
   const NAMES = { uk: 'the UK', au: 'Australia', ca: 'Canada' };
   const here = detect();
-  if (PAGE_REGION === 'us' && location.pathname !== '/' && NAMES[here] && !sessionStorage.getItem('bohr-bar-closed')) {
+  if (PAGE_REGION === 'us' && NAMES[here] && !sessionStorage.getItem('bohr-bar-closed')) {
     const bar = document.createElement('div');
     bar.className = 'region-bar';
     // Same page for their country, if there is one; otherwise their country's home page

@@ -75,11 +75,6 @@ def hreflang_links():
     return "\n  ".join(links)
 
 
-# Sends first-time visitors on the US home page to their country's version,
-# using only the device time zone (no tracking, no third-party lookup).
-AUTOSWITCH = """<script>
-  (function(){try{var r=localStorage.getItem('bohr-region');if(!r){var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';r=/^Australia\\//.test(z)?'au':/^Europe\\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)$/.test(z)?'uk':/^America\\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Regina|Swift_Current|Halifax|Moncton|Glace_Bay|Goose_Bay|St_Johns|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Creston|Yellowknife|Inuvik|Iqaluit|Rankin_Inlet|Resolute|Cambridge_Bay|Atikokan|Thunder_Bay|Nipigon|Rainy_River|Pangnirtung)$/.test(z)?'ca':'us'}if(/^(uk|au|ca)$/.test(r)&&!/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)){location.replace('/'+r+'/'+location.search+location.hash)}}catch(e){}})();
-  </script>"""
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://bohracademy.com"
@@ -685,11 +680,11 @@ def main():
             node["knowsAbout"] = list(dict.fromkeys(node["knowsAbout"] + [k for c in ("uk", "au", "ca") for k in CONTENT[c]["knows"]]))
             node["hasOfferCatalog"]["itemListElement"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["nav"], "url": f"{SITE}/{p['slug']}/"}} for p in PAGES]
     s = s[:m.start(2)] + "\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n  " + s[m.end(2):]
-    # Country menu in the nav, hreflang links and the first-visit country switch
+    # Country menu in the nav and hreflang links
     rs, re_ = "<!-- REGION:START -->", "<!-- REGION:END -->"
     s = s[:s.index(rs) + len(rs)] + region_switch("us") + s[s.index(re_):]
     hs, he = "<!-- HREFLANG:START -->", "<!-- HREFLANG:END -->"
-    s = s[:s.index(hs) + len(hs)] + "\n  " + hreflang_links() + "\n  " + AUTOSWITCH + "\n  " + s[s.index(he):]
+    s = s[:s.index(hs) + len(hs)] + "\n  " + hreflang_links() + "\n  " + s[s.index(he):]
     s = re.sub(r'/assets/css/styles\.css(\?v=\w+)?"', f'/assets/css/styles.css?v={V}"', s)
     s = re.sub(r'/assets/js/main\.js(\?v=\w+)?"', f'/assets/js/main.js?v={V}"', s)
     idx.write_text(s, encoding="utf-8")
