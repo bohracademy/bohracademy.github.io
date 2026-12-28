@@ -66,7 +66,7 @@ def faq(items):
 
 
 GUIDE_LINK = '<a class="link-under" href="/how-to-choose-best-online-math-science-tutor/">parent’s checklist</a>'
-TUTORS_A = "Every tutor we take on is a graduate or current student of an IIT, IISc or NIT. IITs (Indian Institutes of Technology), IISc (Indian Institute of Science) and NITs (National Institutes of Technology) are among India’s most selective science and engineering institutions."
+TUTORS_A = "Every tutor is a graduate of an IIT, NIT, IISER or IISc. We match your child with a subject specialist who teaches live, one-on-one."
 SESSIONS_A = "Lessons are live and one-on-one over Zoom or Google Meet. Tutors work through problems by hand on an iPad so your child sees every step. All your child needs is a laptop or tablet with a camera and a quiet spot."
 COST_A = "We haven’t published our prices yet. They’ll be on this website before anyone can book a paid lesson."
 
@@ -75,15 +75,16 @@ CONTENT = {}
 # ---------------------------------------------------------------- UK
 CONTENT["uk"] = dict(
     subject_word="maths",
-    title="Online Maths & Science Tutors for UK Students | Bohr Academy",
-    desc="Expert online maths & science tutors from India’s IITs, IISERs, NITs & IISc for UK students in Years 7–13. Live 1:1 lessons for KS3, GCSE, IGCSE and A Level maths, physics, chemistry & biology.",
+    title="1:1 Online Maths & Science Tutors UK | GCSE & A Level",
+    desc="Find a maths or science teacher for Years 7–13. Get 1:1 help with KS3, GCSE, IGCSE or A Level topics from IIT, NIT, IISER or IISc graduates. Try a free demo.",
+    heading="Online maths &amp; science<br> <em>tutors for UK students.</em>",
     audience="UK students",
     country="United Kingdom",
     level="year group",
     ribbon="Years 7–13 · Maths &amp; Science · KS3 · GCSE · IGCSE · A Level",
-    eyebrow="Online maths &amp; science tutors · Years 7–13",
-    subline="Your child deserves the best tutors — in maths &amp; science, one student at a time.",
-    lede="Live, one-on-one online lessons for UK secondary and sixth-form students — from expert tutors in India who studied at various <strong>IITs, IISERs, NITs and IISc</strong>, some of the world’s most selective institutes for science and engineering.",
+    eyebrow="United Kingdom · Live 1:1 lessons",
+    subline="One-to-one lessons for Years 7–13, from KS3 to A Level.",
+    lede="Bring a tricky homework question or a marked mock paper. Your teacher follows your exam board and works through it with you in UK time. All our teachers are <strong>IIT, NIT, IISER or IISc graduates</strong>. Try a free 40-minute lesson.",
     facts=("7–13", "Years we teach"),
     card=("A Level Physics", "s = ut + ½at²", "Year 12 · Kinematics"),
     pillar=("Built around the UK classroom", "Lessons follow what your child is actually studying — the National Curriculum, GCSE and A Level specifications from AQA, Edexcel, OCR and WJEC, and Cambridge IGCSE — and their own homework, tests and mocks."),
@@ -117,7 +118,7 @@ CONTENT["uk"] = dict(
         ("Which year groups and subjects do you teach?", "Years 7 to 13, and only maths and science: KS3 maths and science, GCSE and IGCSE maths and sciences, and A Level Maths, Further Maths, Physics, Chemistry and Biology."),
         ("Who are the tutors?", TUTORS_A),
         ("Are your tutors based in India? Will that work for a UK student?", "Yes, our tutors teach online from India, and they teach UK students: lessons follow your child’s exam board specification (AQA, Edexcel, OCR, WJEC or Cambridge), are in clear English, and are scheduled in UK time."),
-        ("What makes a great online maths or science tutor?", f"Live one-to-one teaching in maths and science only, with tutors educated at IITs, IISc and NITs, and lessons that follow your child’s own course. Our {GUIDE_LINK} walks through what to look for."),
+        ("What makes a great online maths or science tutor?", f"Live one-to-one teaching in maths and science only, with tutors educated at IITs, NITs, IISERs and IISc, and lessons that follow your child’s own course. Our {GUIDE_LINK} walks through what to look for."),
         ("Do you prepare students for GCSE, IGCSE and A Level exams?", "Yes — for maths and the sciences. That includes GCSE Maths (Foundation and Higher), Combined and separate sciences, Level 2 Further Maths, Cambridge and Edexcel International GCSE, A Level and AS Maths, Further Maths, Physics, Chemistry and Biology, plus admissions tests such as MAT, TMUA, PAT and STEP, and UKMT challenges."),
         ("How do online sessions work?", SESSIONS_A),
         ("Will the timings work for us in the UK?", "Yes. We schedule in UK time, around the school day, including evenings and weekends."),
@@ -132,15 +133,16 @@ CONTENT["uk"] = dict(
 # ---------------------------------------------------------------- Australia
 CONTENT["au"] = dict(
     subject_word="maths",
-    title="Online Maths & Science Tutors for Australian Students | Bohr Academy",
-    desc="Expert online maths & science tutors from India’s IITs, IISERs, NITs & IISc for Australian students in Years 7–12. Live 1:1 lessons for NAPLAN, HSC, VCE, QCE, WACE & IB maths and science.",
+    title="1:1 Online Maths & Science Tutors Australia | Years 7–12",
+    desc="Find an online maths or science teacher for Years 7–12 in Australia. Get 1:1 schoolwork, HSC or VCE support. Request a free 40-minute lesson.",
+    heading="Online maths &amp; science<br> <em>tutors for Years 7–12.</em>",
     audience="Australian students",
     country="Australia",
     level="year level",
     ribbon="Years 7–12 · Maths &amp; Science · NAPLAN · HSC · VCE · QCE · ATAR",
-    eyebrow="Online maths &amp; science tutors · Years 7–12",
-    subline="Your child deserves the best tutors — in maths &amp; science, one student at a time.",
-    lede="Live, one-on-one online lessons for Australian high school students — from expert tutors in India who studied at various <strong>IITs, IISERs, NITs and IISc</strong>, some of the world’s most selective institutes for science and engineering.",
+    eyebrow="Australia · Live 1:1 lessons",
+    subline="One-to-one lessons for Australian students, from Year 7 to senior exams.",
+    lede="Tell us your state, course and current topic. Your teacher can work through a Year 8 graph or a senior HSC or VCE question in your local time. All our teachers are <strong>IIT, NIT, IISER or IISc graduates</strong>. Try a free 40-minute lesson.",
     facts=("7–12", "Years we teach"),
     card=("HSC Physics", "s = ut + ½at²", "Year 11 · Kinematics"),
     pillar=("Built around the Australian classroom", "Lessons follow what your child is actually studying — the Australian Curriculum and your state’s senior course (HSC, VCE, QCE, WACE or SACE) — and their own homework, assessment tasks and exams."),
@@ -176,7 +178,7 @@ CONTENT["au"] = dict(
         ("Which year levels and subjects do you teach?", "Years 7 to 12, and only maths and science: junior and middle-years maths and science, plus senior Mathematics (Standard, General, Advanced, Methods, Specialist and Extension courses), Physics, Chemistry and Biology."),
         ("Who are the tutors?", TUTORS_A),
         ("Are your tutors based in India? Will that work for an Australian student?", "Yes, our tutors teach online from India, and they teach Australian students: lessons follow your child’s state course (HSC, VCE, QCE, WACE or SACE) and the Australian Curriculum, are in clear English, and are scheduled in your Australian time zone."),
-        ("What makes a great online maths or science tutor?", f"Live one-to-one teaching in maths and science only, with tutors educated at IITs, IISc and NITs, and lessons that follow your child’s own course. Our {GUIDE_LINK} walks through what to look for."),
+        ("What makes a great online maths or science tutor?", f"Live one-to-one teaching in maths and science only, with tutors educated at IITs, NITs, IISERs and IISc, and lessons that follow your child’s own course. Our {GUIDE_LINK} walks through what to look for."),
         ("Do you prepare students for NAPLAN, the HSC, VCE and QCE?", "Yes — for maths and the sciences. That includes NAPLAN Numeracy, HSC Mathematics (Standard, Advanced, Extension 1 and 2), VCE General Mathematics, Mathematical Methods and Specialist Mathematics, QCE, WACE and SACE maths and sciences, senior Physics, Chemistry and Biology, the IB Diploma, and competitions like the Australian Mathematics Competition."),
         ("How do online sessions work?", SESSIONS_A),
         ("Will the timings work for us in Australia?", "Yes. India is only 2½ to 5½ hours behind Australian time, so after-school and evening lessons fit comfortably, along with weekends."),
@@ -191,15 +193,16 @@ CONTENT["au"] = dict(
 # ---------------------------------------------------------------- Canada
 CONTENT["ca"] = dict(
     subject_word="math",
-    title="Online Math & Science Tutors for Canadian Students | Bohr Academy",
-    desc="Expert online math & science tutors from India’s IITs, IISERs, NITs & IISc for Canadian students in grades 6–12. Live 1:1 lessons following Ontario, BC and Alberta curricula, plus AP, IB and SAT.",
+    title="1:1 Online Math & Science Tutors Canada | Grades 6–12",
+    desc="Find a 1:1 math or science teacher for grades 6–12 in Canada. Get help with provincial courses, AP or IB. Request a free 40-minute online lesson.",
+    heading="Online math &amp; science<br> <em>tutors for Canadian students.</em>",
     audience="Canadian students",
     country="Canada",
     level="grade",
     ribbon="Grades 6–12 · Math &amp; Science · Ontario · BC · Alberta · AP · IB",
-    eyebrow="Online math &amp; science tutors · Grades 6–12",
-    subline="Your child deserves the best tutors — in math &amp; science, one student at a time.",
-    lede="Live, one-on-one online lessons for Canadian middle and high school students — from expert tutors in India who studied at various <strong>IITs, IISERs, NITs and IISc</strong>, some of the world’s most selective institutes for science and engineering.",
+    eyebrow="Canada · Live 1:1 lessons",
+    subline="One-on-one lessons for Canadian students in grades 6–12.",
+    lede="Tell us your province and course name. Your teacher builds the lesson around your class, from middle school fractions to AP and IB exam questions. All our teachers are <strong>IIT, NIT, IISER or IISc graduates</strong>. Try a free 40-minute lesson.",
     facts=("6–12", "Grades we teach"),
     card=("Grade 12 Physics", "Δd = v₁Δt + ½aΔt²", "SPH4U · Kinematics"),
     pillar=("Built around the Canadian classroom", "Lessons follow what your child is actually studying — the Ontario, British Columbia, Alberta and other provincial curricula, plus AP and IB — and their own homework, tests and units."),
@@ -233,7 +236,7 @@ CONTENT["ca"] = dict(
         ("Which grades and subjects do you teach?", "Grades 6 through 12, and only math and science: from grade 6 math to Advanced Functions, Calculus &amp; Vectors, Pre-Calculus 12 and Math 30-1; science across general science, biology, chemistry and physics, including AP and IB courses."),
         ("Who are the tutors?", TUTORS_A),
         ("Are your tutors based in India? Will that work for a Canadian student?", "Yes, our tutors teach online from India, and they teach Canadian students: lessons follow your child’s provincial curriculum (Ontario, BC, Alberta and others), are in clear English, and are scheduled in your Canadian time zone."),
-        ("What makes a great online math or science tutor?", f"Live one-on-one teaching in math and science only, with tutors educated at IITs, IISc and NITs, and lessons that follow your child’s own class. Our {GUIDE_LINK} walks through what to look for."),
+        ("What makes a great online math or science tutor?", f"Live one-on-one teaching in math and science only, with tutors educated at IITs, NITs, IISERs and IISc, and lessons that follow your child’s own class. Our {GUIDE_LINK} walks through what to look for."),
         ("Do you prepare students for provincial exams, AP, IB or the SAT?", "Yes — for the math and science parts. That includes Ontario grade 11 and 12 university courses, Alberta Diploma Exams, BC’s Graduation Numeracy Assessment, every AP math and science course, IB MYP and Diploma math and sciences, SAT Math and ACT Math and Science, and Waterloo CEMC contests."),
         ("How do online sessions work?", SESSIONS_A),
         ("Will the timings work for us in Canada?", "Yes. We schedule in your local time zone — Pacific to Atlantic — around school hours, including evenings and weekends."),
@@ -252,6 +255,7 @@ def blocks(code):
     return {
         "ribbon": f'<span class="ribbon__right">{c["ribbon"]}</span>',
         "eyebrow": f'<p class="eyebrow reveal"><span class="eyebrow__num">§</span> {c["eyebrow"]}</p>',
+        "heading": f'<h1 class="display display--hero reveal">{c["heading"]}</h1>',
         "subline": f'<p class="hero__subline reveal">{c["subline"]}</p>',
         "lede": f'<p class="lede reveal">{c["lede"]}</p>',
         "facts": f'<div><dt>{c["facts"][0]}</dt><dd>{c["facts"][1]}</dd></div>',

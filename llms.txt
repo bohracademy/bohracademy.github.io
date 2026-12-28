@@ -7,7 +7,7 @@ Tagline: Learn from the best. Achieve beyond borders. Your child deserves the be
 - Subjects: mathematics and science only (math, physics, chemistry, biology, middle-school science)
 - Levels: grades 6–12 (US, Canada), Years 7–13 (UK), Years 7–12 (Australia)
 - Format: live, 1:1, online (Zoom / Google Meet), problems worked by hand on iPad
-- Tutors: every tutor we take on is a graduate or current student of an IIT, IISc or NIT
+- Tutors: every tutor is a graduate of an IIT, NIT, IISER or IISc
 - Contact: hello@bohracademy.com (for parents and guardians)
 - Website: https://bohracademy.com/
 
@@ -24,13 +24,18 @@ Tagline: Learn from the best. Achieve beyond borders. Your child deserves the be
 - [Online biology tutor](https://bohracademy.com/online-biology-tutor/): Live online biology tutoring for grades 6–12: cells, genetics, evolution, ecology and human body systems, plus AP, IB, IGCSE & A Level Biology. One-on-one with expert tutors.
 - [Online science tutor](https://bohracademy.com/online-science-tutor/): Live 1:1 online science tutoring for US students in grades 6–12: physical, life and earth science, biology, chemistry and physics, aligned with NGSS. Tutors from IITs, IISERs, NITs & IISc.
 - [SAT & ACT tutor](https://bohracademy.com/sat-act-math-science-tutor/): One-on-one online prep for the Digital SAT Math, ACT Math and ACT Science sections, plus PSAT/NMSQT. Strategy, timed practice and targeted review with tutors from IITs, IISERs, NITs & IISc.
-- [AP tutor](https://bohracademy.com/ap-tutor/): One-on-one online AP tutoring for AP Calculus AB/BC, AP Precalculus, AP Statistics, AP Physics 1, 2 & C, AP Chemistry, AP Biology and AP Environmental Science.
+- [AP tutor](https://bohracademy.com/ap-tutor/): Find a 1:1 AP tutor for calculus, statistics, physics, chemistry or biology. Practice free-response questions and request a free 40-minute online demo.
 - [IB, IGCSE & A Level tutor](https://bohracademy.com/ib-igcse-a-level-tutor/): Online 1:1 tutoring for IB MYP & Diploma Math (AA/AI) and sciences, Cambridge IGCSE and A Level Maths, Further Maths, Physics, Chemistry & Biology. Cambridge & Edexcel boards.
 - [Indian tutors for US students](https://bohracademy.com/indian-tutors-for-us-students/): Online math and science tutors from India for US students in grades 6–12. Graduates of IITs, IISERs, NITs and IISc teach live 1:1 in your US time zone, aligned to Common Core, NGSS and AP.
 - [Online algebra tutor](https://bohracademy.com/online-algebra-tutor/): Live 1:1 online algebra tutoring for grades 6–12: pre-algebra, Algebra 1 and Algebra 2, equations, functions, quadratics and word problems. Expert tutors from IITs, IISERs, NITs & IISc.
 - [Online calculus tutor](https://bohracademy.com/online-calculus-tutor/): Live 1:1 online calculus tutoring: limits, derivatives, integrals, series, AP Calculus AB and BC, and precalculus. Taught by math graduates of IITs, IISERs, NITs and IISc.
 - [Middle school tutor (grades 6–8)](https://bohracademy.com/middle-school-math-science-tutor/): Live 1:1 online tutoring for 6th, 7th and 8th grade math and science: pre-algebra, Algebra 1, life, physical and earth science. Patient expert tutors from IITs, IISERs, NITs & IISc.
 - [High school tutor (grades 9–12)](https://bohracademy.com/high-school-math-science-tutor/): Live 1:1 online tutoring for high school math and science: Algebra, Geometry, Precalculus, Calculus, Biology, Chemistry, Physics, Honors, AP, SAT and ACT. Tutors from IITs, IISERs, NITs & IISc.
+- [AP Calculus tutor](https://bohracademy.com/ap-calculus-tutor/): Get one-on-one AP Calculus AB or BC help with derivatives, integrals, series and free-response questions. Request a free 40-minute online demo.
+- [AP Chemistry tutor](https://bohracademy.com/ap-chemistry-tutor/): Practice equilibrium, kinetics, acids and bases, and lab reasoning with a one-on-one AP Chemistry tutor. Request a free 40-minute online demo lesson.
+- [AP Physics tutor](https://bohracademy.com/ap-physics-tutor/): Choose AP Physics 1, 2, C Mechanics or C Electricity and Magnetism. Work on diagrams, derivations and experiments with a private online physics tutor.
+- [AP Biology tutor](https://bohracademy.com/ap-biology-tutor/): Get help with AP Biology data analysis, genetics, cellular processes and written explanations. Try a free 40-minute lesson with a biology tutor online.
+- [AP Statistics tutor](https://bohracademy.com/ap-statistics-tutor/): Learn to choose a statistical method, interpret results and explain conclusions with a private online AP Statistics teacher. Request a free demo lesson.
 - [How to choose an online tutor](https://bohracademy.com/how-to-choose-best-online-math-science-tutor/): What makes the best online math or science tutor? A practical checklist for parents of grades 6–12: subject expertise, live 1:1 teaching, curriculum fit, demo lessons, time zones and red flags.
 
 ## United Kingdom

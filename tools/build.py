@@ -13,6 +13,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from ap_courses import AP_COURSES
 from pages import PAGES, GUIDE, ABOUT  # noqa: E402
 from regions import REGIONS, CONTENT, blocks, swaps  # noqa: E402
 from region_pages import REGION_PAGES, US_EQUIV  # noqa: E402
@@ -28,7 +29,7 @@ def path(code, slug):
 
 def region_list(code):
     """Every subject page for one country, as (page, region)."""
-    return [(p, "us") for p in PAGES] if code == "us" else [(p, code) for p in REGION_PAGES[code]]
+    return [(p, "us") for p in PAGES + AP_COURSES] if code == "us" else [(p, code) for p in REGION_PAGES[code]]
 
 
 # Pages that cover the same thing in different countries: equiv key -> {region: path}
@@ -78,7 +79,6 @@ def hreflang_links():
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://bohracademy.com"
-TODAY = datetime.date.today().isoformat()
 # Cache-busting version: changes whenever the CSS or JS changes
 V = hashlib.sha1((ROOT / "assets/css/styles.css").read_bytes() + (ROOT / "assets/js/main.js").read_bytes()).hexdigest()[:8]
 FONTS = "https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
@@ -219,6 +219,13 @@ def head(title, desc, url, image, schema, region=None, alternates=False):
 ORG_REF = {"@id": f"{SITE}/#organization"}
 
 
+def demo_url(topic=""):
+    message = "Hi Bohr Academy! I'm a parent and I'd like to book a free 40-minute demo lesson"
+    if topic:
+        message += " for " + topic
+    return f"https://wa.me/{WA}?text={quote(message + '.', safe='')}"
+
+
 def landing(p, region="us"):
     home = REGIONS[region][0]
     url = SITE + path(region, p["slug"])
@@ -232,7 +239,12 @@ def landing(p, region="us"):
         country, audience = c["country"], f"{c['audience']} in {word} {facts[0]}"
         by = "year by year" if level.startswith("year") else "grade by grade"
     title = p["title"]
-    h1_text = strip_tags(p["h1"])
+    ap = p["slug"] == "ap-tutor" or p in AP_COURSES
+    topic = p["demo"] if p in AP_COURSES else ("AP math or science" if ap else "")
+    demo = demo_url(topic)
+    if ap:
+        by = "by course" if p not in AP_COURSES else "for the exam"
+        audience = "High school students preparing for " + topic
     how = p.get("how") or f"How we teach <em>{html.escape(p['nav'].replace('Online ', '').replace(' tutor', '').strip())}.</em>"
     schema = {
         "@context": "https://schema.org",
@@ -262,7 +274,18 @@ def landing(p, region="us"):
             },
         ],
     }
-    intro = "\n".join(f"          <p>{para}</p>" for para in p["intro"])
+    paragraphs = list(p["intro"])
+    if ap:
+        schema["@graph"][0]["areaServed"] = [{"@type": "Country", "name": REGIONS[c][4]} for c in ORDER]
+    if p in AP_COURSES:
+        paragraphs.append('Our teachers are IIT, NIT, IISER or IISc graduates. We offer one-on-one online lessons in the US, UK, Canada and Australia. Try a free 40-minute demo with a topic from your class. <a class="link-under" href="/ap-tutor/">Compare AP math and science courses</a>.')
+    if p["slug"] == "ap-tutor":
+        paragraphs.append("We work with families in the US, UK, Canada and Australia. Tell us your time zone when you request a demo.")
+    courses = [course for course in AP_COURSES if p["slug"] in ("ap-tutor", course["parent"], "high-school-math-science-tutor")]
+    if courses:
+        links = " · ".join(f'<a class="link-under" href="/{c["slug"]}/">{c["nav"]}</a>' for c in courses)
+        paragraphs.append(f"<strong>AP exam prep</strong><br>{links}")
+    intro = "\n".join(f"          <p>{para}</p>" for para in paragraphs)
     cover = "\n".join(
         f"""          <article class="cover__card reveal">
             <p class="kicker">{html.escape(band)}</p>
@@ -274,9 +297,9 @@ def landing(p, region="us"):
             <summary>{html.escape(q)}</summary>
             <p>{html.escape(a)}</p>
           </details>""" for i, (q, a) in enumerate(p["faq"]))
-    related = "\n".join(f'          <a href="{path(r, o["slug"])}">{html.escape(o["nav"])}</a>' for o, r in region_list(region) if o is not p)
+    related = "\n".join(f'          <a href="{path(r, o["slug"])}">{html.escape(o["nav"])}</a>' for o, r in region_list(region) if o is not p and (o not in AP_COURSES or ap))
 
-    return f"""{head(title, p['desc'], url, img(p['img'], 1200, 630), schema, region=region, alternates=alt_links(group))}
+    page = f"""{head(title, p['desc'], url, img(p['img'], 1200, 630), schema, region=region, alternates=alt_links(group))}
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
@@ -291,7 +314,7 @@ def landing(p, region="us"):
           <h1 class="display reveal">{p['h1']}</h1>
           <p class="lede reveal">{p['lede']}</p>
           <div class="hero__actions reveal">
-            <a class="btn btn--accent btn--lg" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">
+            <a class="btn btn--accent btn--lg" href="{demo}" target="_blank" rel="noopener">
               Request a free demo lesson
               <svg class="ico ico--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -365,10 +388,10 @@ def landing(p, region="us"):
       <div class="wrap cta__inner">
         <div class="cta__copy">
           <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__num">→</span> Start here</p>
-          <h2 class="cta__title reveal">Questions about lessons?</h2>
-          <p class="cta__lede reveal">Parents and guardians can email us at <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
+          <h2 class="cta__title reveal">Try a free 40-minute lesson</h2>
+          <p class="cta__lede reveal">Tell us the course, a topic your child finds difficult and your time zone. Request a demo on WhatsApp or email <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
           <div class="cta__actions reveal">
-            <a class="btn btn--accent btn--lg" href="mailto:hello@bohracademy.com">Email us</a>
+            <a class="btn btn--accent btn--lg" href="{demo_url()}" target="_blank" rel="noopener">Request a free demo lesson</a>
           </div>
         </div>
         <figure class="arch arch--cta reveal">
@@ -392,6 +415,13 @@ def landing(p, region="us"):
 """
 
 
+    if ap:
+        # AP families can be in any supported country. Do not show the US-only region prompt.
+        page = page.replace(' data-region="us"', '', 1).replace(demo_url(), demo)
+        page = page.replace("for US students in grades 6–12", "for students in the US, UK, Canada and Australia")
+    return page
+
+
 def shell(title, desc, url, image, schema, crumb, body):
     """Simple page: header, breadcrumb hero area, body, CTA, footer."""
     return f"""{head(title, desc, url, image, schema)}
@@ -407,10 +437,10 @@ def shell(title, desc, url, image, schema, crumb, body):
       <div class="wrap cta__inner">
         <div class="cta__copy">
           <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__num">→</span> Start here</p>
-          <h2 class="cta__title reveal">Questions about lessons?</h2>
-          <p class="cta__lede reveal">Parents and guardians can email us at <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
+          <h2 class="cta__title reveal">Try a free 40-minute lesson</h2>
+          <p class="cta__lede reveal">Tell us the course, a topic your child finds difficult and your time zone. Request a demo on WhatsApp or email <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
           <div class="cta__actions reveal">
-            <a class="btn btn--accent btn--lg" href="mailto:hello@bohracademy.com">Email us</a>
+            <a class="btn btn--accent btn--lg" href="{demo_url()}" target="_blank" rel="noopener">Request a free demo lesson</a>
           </div>
         </div>
         <figure class="arch arch--cta reveal">
@@ -449,7 +479,7 @@ def guide():
     url = f"{SITE}/{g['slug']}/"
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": g["h1"], "description": g["desc"], "url": url, "mainEntityOfPage": url,
-         "image": img(g["img"], 1200, 630), "datePublished": TODAY, "dateModified": TODAY,
+         "image": img(g["img"], 1200, 630), "dateModified": "2026-12-28",
          "author": ORG_REF, "publisher": ORG_REF, "inLanguage": "en-US"},
         breadcrumb_schema(g["nav"], url),
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]},
@@ -473,8 +503,12 @@ def guide():
         <figure class="frame article__img"><img src="{img(g['img'], 1400, 700)}" alt="{html.escape(g['img_alt'])}" width="1400" height="700" fetchpriority="high"></figure>
         <div class="article__body prose">
 {secs}
+          <h2>Three questions to try in a demo</h2>
+          <p><strong>Grades 6–8.</strong> Ask why dividing by one half doubles a positive number. A teacher might draw a length of three metres and let your child mark off six half-metre pieces. Try a new length and let your child draw it.</p>
+          <p><strong>Grades 9–10.</strong> Ask whether a heavier object always falls faster. Look for a teacher who asks about air resistance and invites your child to predict what happens with a flat sheet of paper and a crumpled one.</p>
+          <p><strong>AP exams.</strong> Ask the teacher to review a free-response answer where your child got the number right but lost points. A good explanation shows what evidence or reasoning the student needs to add. See <a class="link-under" href="/ap-tutor/">AP math and science lessons</a> for worked examples.</p>
           <h2>How Bohr Academy approaches it</h2>
-          <p>Bohr Academy offers live one-on-one online tutoring in math and science. Every tutor we take on is a graduate or current student of an IIT, IISc or NIT. See our <a class="link-under" href="/online-math-tutor/">online math tutoring</a> and <a class="link-under" href="/online-science-tutor/">online science tutoring</a>.</p>
+          <p>Bohr Academy offers live one-on-one online tutoring in math and science. Every tutor is a graduate of an IIT, NIT, IISER or IISc. See our <a class="link-under" href="/online-math-tutor/">online math tutoring</a> and <a class="link-under" href="/online-science-tutor/">online science tutoring</a>.</p>
         </div>
       </div>
     </article>
@@ -514,7 +548,7 @@ def about():
           <h2>What we do</h2>
           <p><strong>Bohr Academy</strong> provides live, one-on-one online tutoring in <strong>math and science</strong> for <strong>middle and high school students</strong> in the <a class="link-under" href="/">United States</a>, the <a class="link-under" href="/uk/">United Kingdom</a>, <a class="link-under" href="/ca/">Canada</a> and <a class="link-under" href="/au/">Australia</a>. Lessons take place over Zoom or Google Meet, with tutors working every problem by hand on an iPad, and are scheduled in the family’s local time zone.</p>
           <h2>Who teaches</h2>
-          <p>Every tutor we take on is a graduate or current student of an IIT, IISc or NIT. IITs (Indian Institutes of Technology), IISc (Indian Institute of Science) and NITs (National Institutes of Technology) are among India’s most selective science and engineering institutions. The IITs, IISc and NITs are named only to describe where our tutors studied; they aren’t affiliated with, and don’t endorse, Bohr Academy.</p>
+          <p>Every tutor is a graduate of an IIT, NIT, IISER or IISc. We match your child with a subject specialist who teaches live, one-on-one. The IITs, NITs, IISERs and IISc are named only to describe where our tutors studied; they aren’t affiliated with, and don’t endorse, Bohr Academy.</p>
           <h2>What we teach</h2>
           <p>Mathematics from pre-algebra to AP Calculus BC and AP Statistics; physical science, biology, chemistry and physics, including Honors and AP courses; the math and science sections of the SAT, ACT and PSAT; and IB, IGCSE and A Level math and sciences. Lessons follow Common Core, NGSS and AP course frameworks and the student’s own schoolwork.</p>
           <p>For UK students we teach KS3, GCSE, IGCSE and A Level maths and sciences for every major exam board; for Australian students, NAPLAN Numeracy and senior maths and sciences for the HSC, VCE, QCE, WACE and SACE; and for Canadian students, provincial math and science courses, AP and IB.</p>
@@ -528,7 +562,7 @@ def about():
             <li><span>Levels</span>Grades 6–12 (US, Canada) · Years 7–13 (UK) · Years 7–12 (Australia)</li>
             <li><span>Students</span>United States, United Kingdom, Canada and Australia</li>
             <li><span>Format</span>Live, one-on-one, online</li>
-            <li><span>Tutors</span>Graduates or current students of an IIT, IISc or NIT</li>
+            <li><span>Tutors</span>Graduates of IITs, NITs, IISERs or IISc</li>
             <li><span>Contact</span>hello@bohracademy.com</li>
           </ul>
         </div>
@@ -551,7 +585,7 @@ def llms_txt():
         "- Subjects: mathematics and science only (math, physics, chemistry, biology, middle-school science)",
         "- Levels: grades 6–12 (US, Canada), Years 7–13 (UK), Years 7–12 (Australia)",
         "- Format: live, 1:1, online (Zoom / Google Meet), problems worked by hand on iPad",
-        "- Tutors: every tutor we take on is a graduate or current student of an IIT, IISc or NIT",
+        "- Tutors: every tutor is a graduate of an IIT, NIT, IISER or IISc",
         "- Contact: hello@bohracademy.com (for parents and guardians)",
         f"- Website: {SITE}/",
         "",
@@ -563,7 +597,7 @@ def llms_txt():
         f"- [Canada]({SITE}/ca/): provincial, AP and IB math and science tutoring, grades 6–12",
         f"- [About]({SITE}/about/): who we are and quick facts",
     ]
-    lines += [f"- [{p['nav']}]({SITE}/{p['slug']}/): {strip_tags(p['desc'])}" for p in PAGES]
+    lines += [f"- [{p['nav']}]({SITE}/{p['slug']}/): {strip_tags(p['desc'])}" for p in PAGES + AP_COURSES]
     lines += [f"- [{GUIDE['nav']}]({SITE}/{GUIDE['slug']}/): {GUIDE['desc']}"]
     for c in ("uk", "au", "ca"):
         lines += ["", f"## {REGIONS[c][4]}", ""]
@@ -659,13 +693,14 @@ def main():
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
 
-    urls = [(f"{SITE}/", "1.0")] + [(SITE + REGIONS[c][0], "0.9") for c in ("uk", "ca", "au")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES] + [(SITE + path(c, p["slug"]), "0.8") for c in ("uk", "ca", "au") for p in REGION_PAGES[c]] + [(f"{SITE}/{GUIDE['slug']}/", "0.7"), (f"{SITE}/{ABOUT['slug']}/", "0.6")]
+    urls = [(f"{SITE}/", "1.0")] + [(SITE + REGIONS[c][0], "0.9") for c in ("uk", "ca", "au")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES + AP_COURSES] + [(SITE + path(c, p["slug"]), "0.8") for c in ("uk", "ca", "au") for p in REGION_PAGES[c]] + [(f"{SITE}/{GUIDE['slug']}/", "0.7"), (f"{SITE}/{ABOUT['slug']}/", "0.6")]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sitemap += [f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for u, pr in urls]
+    # Avoid reporting that every page changed on each rebuild.
+    sitemap += [f"  <url><loc>{u}</loc></url>" for u, _ in urls]
     sitemap.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot", "DuckDuckBot"]
-    robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
+    robots = "".join(f"User-agent: {b}\nAllow: /\nDisallow: /tools/\n\n" for b in bots)
     robots += f"User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n"
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
     (ROOT / "urls.txt").write_text("\n".join(u for u, _ in urls) + "\n", encoding="utf-8")
@@ -693,7 +728,7 @@ def main():
             node.setdefault("contactPoint", {})["email"] = "hello@bohracademy.com"
             node["description"] = "Live one-on-one online math and science tutoring for middle and high school students in the United States, United Kingdom, Canada and Australia, taught by graduates of IITs, IISERs, NITs and IISc."
             node["knowsAbout"] = list(dict.fromkeys(node["knowsAbout"] + [k for c in ("uk", "au", "ca") for k in CONTENT[c]["knows"]]))
-            node["hasOfferCatalog"]["itemListElement"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["nav"], "url": f"{SITE}/{p['slug']}/"}} for p in PAGES]
+            node["hasOfferCatalog"]["itemListElement"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["nav"], "url": f"{SITE}/{p['slug']}/"}} for p in PAGES + AP_COURSES]
     s = s[:m.start(2)] + "\n" + json.dumps(data, ensure_ascii=False, indent=2) + "\n  " + s[m.end(2):]
     # Country menu in the nav and hreflang links
     rs, re_ = "<!-- REGION:START -->", "<!-- REGION:END -->"

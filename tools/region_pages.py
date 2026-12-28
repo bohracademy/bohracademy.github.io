@@ -211,17 +211,18 @@ REGION_PAGES["uk"] = [
     lede=f"Bohr Academy connects UK secondary and sixth-form students with maths and science tutors from India’s top institutes — {TUTORS} — in live one-on-one lessons in UK time.",
     demo="",
     intro=[
-      "IITs (Indian Institutes of Technology), IISc (Indian Institute of Science) and NITs (National Institutes of Technology) are among India’s most selective science and engineering institutions. Every tutor we take on is a graduate or current student of one of them.",
-      "Being taught from India doesn’t mean being taught an Indian syllabus. Our tutors teach the <strong>UK curriculum</strong> — KS3, GCSE and A Level specifications from AQA, Edexcel, OCR and WJEC, and Cambridge IGCSE — and work from your child’s own homework, mocks and past papers. Lessons are in clear English, live over Zoom or Google Meet, and scheduled in UK time.",
+      "Every teacher is an IIT, NIT, IISER or IISc graduate based in India. For a UK lesson, tell us your child’s year and subject. For GCSE, add the exam board, tier and whether your child takes Combined Science or separate sciences. For A Level, the specification and current topic help us plan the lesson.",
+      "<strong>What would a GCSE lesson look like?</strong> Suppose a pupil calculates that a cyclist covers 150 metres in 30 seconds and writes 5. The tutor asks what that number measures. The pupil adds m/s, then explains why the average speed alone cannot tell us whether the cyclist stopped at a junction.",
+      "Bring one marked mock question to a free online demo in UK time. Ask your child to explain a similar question afterwards. Explore <a class='link-under' href='/uk/ks3-maths-science-tutor/'>KS3 lessons</a>, <a class='link-under' href='/uk/gcse-maths-science-tutor/'>GCSE revision</a> or <a class='link-under' href='/uk/a-level-maths-science-tutor/'>A Level support</a>.",
     ],
     cover=[
-      ("Who teaches", ["Graduates or current students of an IIT, IISc or NIT"]),
+      ("Who teaches", ["Graduates of IITs, NITs, IISERs or IISc"]),
       ("What they teach", ["KS3 maths & science", "GCSE & IGCSE maths and sciences", "A Level Maths, Further Maths & sciences", "MAT, TMUA, STEP & PAT"]),
       ("How it works for UK families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled in UK time (GMT / BST)", "Built on your child’s exam board"]),
     ],
     exams=["KS3", "GCSE Maths", "GCSE Sciences", "IGCSE", "A Level Maths", "A Level Further Maths", "A Level Physics", "A Level Chemistry", "A Level Biology"],
     faq=[
-      ("Are the tutors based in India?", "Yes. Every tutor we take on is a graduate or current student of an IIT, IISc or NIT, and teaches online from India."),
+      ("Are the tutors based in India?", "Yes. Every tutor is a graduate of an IIT, NIT, IISER or IISc, and teaches online from India."),
       ("Will the time difference be a problem?", "No. India is 4½ to 5½ hours ahead of the UK, and lessons are scheduled after school, in the evening or at weekends, UK time."),
     ],
   ),
@@ -406,17 +407,17 @@ REGION_PAGES["au"] = [
     lede=f"Bohr Academy connects Australian high school students with maths and science tutors from India’s top institutes — {TUTORS} — in live one-on-one lessons at times that suit you.",
     demo="",
     intro=[
-      "IITs (Indian Institutes of Technology), IISc (Indian Institute of Science) and NITs (National Institutes of Technology) are among India’s most selective science and engineering institutions. Every tutor we take on is a graduate or current student of one of them.",
+      "Every Bohr Academy teacher is a graduate of an Indian Institute of Technology (IIT), a National Institute of Technology (NIT), an Indian Institute of Science Education and Research (IISER) or the Indian Institute of Science (IISc).",
       "Being taught from India doesn’t mean being taught an Indian syllabus. Our tutors teach the <strong>Australian Curriculum</strong> and your state’s senior course — HSC, VCE, QCE, WACE or SACE — working from your child’s own homework and assessments. And because India is only 2½ to 5½ hours behind Australia, after-school lessons are easy to arrange.",
     ],
     cover=[
-      ("Who teaches", ["Graduates or current students of an IIT, IISc or NIT"]),
+      ("Who teaches", ["Graduates of IITs, NITs, IISERs or IISc"]),
       ("What they teach", ["Years 7–10 maths & science", "NAPLAN Numeracy", "Senior maths for every state", "Physics, Chemistry & Biology"]),
       ("How it works for Australian families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled in your Australian time zone", "Built on your child’s own course"]),
     ],
     exams=["NAPLAN", "HSC", "VCE", "QCE", "WACE", "SACE", "IB", "ATAR"],
     faq=[
-      ("Are the tutors based in India?", "Yes. Every tutor we take on is a graduate or current student of an IIT, IISc or NIT, and teaches online from India."),
+      ("Are the tutors based in India?", "Yes. Every tutor is a graduate of an IIT, NIT, IISER or IISc, and teaches online from India."),
       ("Will the time difference be a problem?", "Not at all — India is only 2½ to 5½ hours behind Australian time, so after-school and evening lessons fit easily."),
     ],
   ),
@@ -433,8 +434,9 @@ REGION_PAGES["ca"] = [
     lede=f"One-on-one live math lessons for Canadian middle and high school students, taught by tutors who studied mathematics at {TUTORS}.",
     demo="Math",
     intro=[
-      "Math builds on itself. A shaky grasp of fractions turns into trouble with equations; a gap in algebra shows up again in Advanced Functions or Pre-Calculus 12. Our tutors find the exact step where your child’s understanding breaks down and rebuild from there.",
-      "Every lesson is live and one-on-one, worked by hand on an iPad, and built on your child’s own course — <strong>Ontario</strong>, <strong>British Columbia</strong>, <strong>Alberta</strong> or another province — plus <strong>AP</strong> and <strong>IB</strong> for students on those programs.",
+      "Start with the name on the timetable. A student taking <strong>Ontario Advanced Functions</strong> might need help sketching a transformed function. A student in <strong>BC Pre-Calculus 12</strong> or <strong>Alberta Math 30-1</strong> might bring a trigonometric equation. Send the unit title with your demo request so the teacher can start at the right level.",
+      "<strong>Try a Grade 8 example.</strong> A jacket costs $60 after a 25% discount. Your child adds 25% to $60 and gets $75. A teacher can draw four equal boxes and shade three to show the sale price. Each box represents $20, so the original price was $80. Then your child checks by taking 25% off $80.",
+      "Find course-specific help for <a class='link-under' href='/ca/ontario-math-science-tutor/'>Ontario</a> or <a class='link-under' href='/ca/bc-alberta-math-science-tutor/'>British Columbia and Alberta</a>. For an Advanced Placement class, see our <a class='link-under' href='/ap-tutor/'>AP exam tutors</a>.",
     ],
     cover=[
       ("Grades 6–8", ["Number sense & fractions", "Ratios, rates & percent", "Patterning & algebra", "Geometry & measurement", "Data & probability", "Financial literacy"]),
@@ -577,17 +579,17 @@ REGION_PAGES["ca"] = [
     lede=f"Bohr Academy connects Canadian middle and high school students with math and science tutors from India’s top institutes — {TUTORS} — in live one-on-one lessons in your time zone.",
     demo="",
     intro=[
-      "IITs (Indian Institutes of Technology), IISc (Indian Institute of Science) and NITs (National Institutes of Technology) are among India’s most selective science and engineering institutions. Every tutor we take on is a graduate or current student of one of them.",
+      "Every Bohr Academy teacher is a graduate of an Indian Institute of Technology (IIT), a National Institute of Technology (NIT), an Indian Institute of Science Education and Research (IISER) or the Indian Institute of Science (IISc).",
       "Being taught from India doesn’t mean being taught an Indian syllabus. Our tutors teach your <strong>provincial curriculum</strong> — Ontario, BC, Alberta and others — plus AP and IB, working from your child’s own homework, tests and textbook. Lessons are in clear English, live over Zoom or Google Meet, and scheduled in your time zone.",
     ],
     cover=[
-      ("Who teaches", ["Graduates or current students of an IIT, IISc or NIT"]),
+      ("Who teaches", ["Graduates of IITs, NITs, IISERs or IISc"]),
       ("What they teach", ["Grades 6–12 math", "General science, physics, chemistry & biology", "Ontario, BC & Alberta courses", "AP, IB, SAT & ACT"]),
       ("How it works for Canadian families", ["Live 1:1 lessons over Zoom or Google Meet", "Scheduled from Pacific to Atlantic time", "Built on your child’s own course"]),
     ],
     exams=["Ontario courses", "BC courses", "Alberta Diploma Exams", "AP", "IB", "SAT Math", "Waterloo CEMC contests"],
     faq=[
-      ("Are the tutors based in India?", "Yes. Every tutor we take on is a graduate or current student of an IIT, IISc or NIT, and teaches online from India."),
+      ("Are the tutors based in India?", "Yes. Every tutor is a graduate of an IIT, NIT, IISER or IISc, and teaches online from India."),
       ("Will the time difference be a problem?", "No. Lessons are scheduled after school, in the evening or at weekends in your local time zone."),
     ],
   ),
