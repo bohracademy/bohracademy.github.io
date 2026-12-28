@@ -97,6 +97,7 @@ def strip_tags(s):
 
 BRAND_SVG = """<svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B1F44"/><g transform="scale(0.07273) translate(-300 -40)" fill="none" stroke-linecap="round"><path d="M1074.1 300.8A317 317 0 1 1 518.6 314.1 M555.0 258.8A317 317 0 0 1 1019.6 231.4 M928.5 399.7A142 142 0 1 1 889.1 349.4" stroke="#FFFFFF" stroke-width="25"/><circle cx="800" cy="460" r="46" stroke="#FFFFFF" stroke-width="18"/><circle cx="800" cy="460" r="24" fill="#E2B84A" stroke="none"/><circle cx="911.7" cy="372.3" r="26" stroke="#FFFFFF" stroke-width="12" stroke-dasharray="14 12" stroke-linecap="butt"/><path d="M938.4 351.3L1008.4 296.3" stroke="#E2B84A" stroke-width="15" stroke-dasharray="26 18"/><polygon points="1032.0,277.8 1020.8,312.0 996.1,280.6" fill="#E2B84A" stroke="none"/><circle cx="1049.3" cy="264.2" r="34" fill="#E2B84A" stroke="none"/><path d="M368.0 190.0 L367.5 195.9 L367.3 201.3 L367.6 205.9 L368.7 209.3 L370.5 211.3 L373.2 211.9 L376.8 211.1 L381.0 209.1 L385.8 206.3 L390.8 203.1 L395.7 199.9 L400.4 197.2 L404.5 195.4 L407.9 194.9 L410.5 195.7 L412.2 198.0 L413.1 201.6 L413.3 206.4 L413.0 211.9 L412.5 217.8 L412.0 223.7 L411.9 229.0 L412.3 233.4 L413.5 236.5 L415.5 238.3 L418.4 238.6 L422.1 237.5 L426.4 235.4 L431.3 232.5 L436.3 229.2 L441.2 226.1 L445.8 223.6 L449.8 222.0 L453.0 221.7 L455.5 222.7 L457.0 225.3 L457.7 229.1 L457.8 234.1 L457.5 239.7 L457.0 245.7 L456.6 251.5 L456.5 256.6 L457.1 260.8 L458.4 263.7 L460.6 265.2 L463.6 265.2 L467.4 264.0 L471.9 261.7 L476.7 258.7 L481.8 255.4 L486.6 252.4 L491.1 250.0 L495.0 248.6 L498.1 248.5 L500.4 249.9 L501.8 252.6 L502.4 256.7 L502.4 261.8 L502.0 267.6 L501.5 273.5 L501.1 279.2 L501.2 284.2 L501.9 288.2 L503.3 290.9 L505.7 292.1 L508.8 291.9 L512.8 290.4 L517.3 287.9 L522.2 284.8 L527.3 281.6 L532.1 278.6 L536.5 276.4 L540.2 275.2 L543.2 275.4 L545.3 277.0 L546.5 280.1 L547.0 284.3 L546.9 289.6 L546.5 295.4 L546.0 301.3" stroke="#E65A4B" stroke-width="16" stroke-linejoin="round"/><polygon points="572.0,312.4 558.3,280.9 537.7,315.1" fill="#E65A4B" stroke="none"/></g></svg>"""
 
+WA = "919144654084"  # parents' WhatsApp Business number (founder, 28 Dec 2026)
 WA_SYMBOL = open(ROOT / "index.html", encoding="utf-8").read()
 WA_SYMBOL = WA_SYMBOL[WA_SYMBOL.index('  <svg width="0" height="0"'):WA_SYMBOL.index("  </svg>\n\n  <script") + len("  </svg>\n")]
 
@@ -165,12 +166,12 @@ def header(region="us", targets=None):
 {links}
       </nav>
       {region_switch(region, targets)}
-      <a class="btn btn--ink btn--sm nav__cta" href="mailto:hello@bohracademy.com">Email us</a>
+      <a class="btn btn--ink btn--sm nav__cta" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">Book a free demo lesson</a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-menu-btn><span></span><span></span></button>
     </div>
     <div class="mobile-menu" data-menu>
 {mlinks}
-      <a class="btn btn--accent" href="mailto:hello@bohracademy.com">Email us</a>
+      <a class="btn btn--accent" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">Book a free demo lesson</a>
     </div>
   </header>"""
 
@@ -379,6 +380,10 @@ def landing(p, region="us"):
 
 {footer(home, None if region == 'us' else region)}
 
+  <a class="wa-float" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20know%20more%20about%20tutoring." target="_blank" rel="noopener" aria-label="Parents: WhatsApp us">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+    <span>Parents: WhatsApp us</span>
+  </a>
 
 {WA_SYMBOL}
   <script src="/assets/js/main.js?v={V}" defer></script>
@@ -417,6 +422,10 @@ def shell(title, desc, url, image, schema, crumb, body):
 
 {footer('/')}
 
+  <a class="wa-float" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20know%20more%20about%20tutoring." target="_blank" rel="noopener" aria-label="Parents: WhatsApp us">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+    <span>Parents: WhatsApp us</span>
+  </a>
 
 {WA_SYMBOL}
   <script src="/assets/js/main.js?v={V}" defer></script>
@@ -581,6 +590,12 @@ def not_found():
     </section>
   </main>
 {footer('/')}
+
+  <a class="wa-float" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20know%20more%20about%20tutoring." target="_blank" rel="noopener" aria-label="Parents: WhatsApp us">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+    <span>Parents: WhatsApp us</span>
+  </a>
+
 {WA_SYMBOL}
   <script src="/assets/js/main.js?v={V}" defer></script>
 </body>
