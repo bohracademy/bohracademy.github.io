@@ -97,3 +97,196 @@
     document.body.prepend(bar);
   }
 })();
+
+// Keep the existing WhatsApp links as a fallback for browsers without dialogs.
+(() => {
+  const triggers = document.querySelectorAll('a.btn[href^="https://wa.me/"]');
+  if (!triggers.length || !window.HTMLDialogElement?.prototype.showModal) return;
+
+  // Keep city time zones rather than fixed offsets, including areas without DST.
+  const markets = {
+    us: { name: 'United States', zones: {
+      'America/New_York': 'Eastern (EST/EDT) · New York',
+      'America/Chicago': 'Central (CST/CDT) · Chicago',
+      'America/Denver': 'Mountain (MST/MDT) · Denver',
+      'America/Phoenix': 'Arizona (MST) · Phoenix',
+      'America/Los_Angeles': 'Pacific (PST/PDT) · Los Angeles',
+      'America/Anchorage': 'Alaska · Anchorage',
+      'America/Adak': 'Aleutian Islands · Adak',
+      'Pacific/Honolulu': 'Hawaii · Honolulu'
+    }},
+    uk: { name: 'United Kingdom', zones: {
+      'Europe/London': 'UK (GMT/BST) · London'
+    }},
+    ca: { name: 'Canada', zones: {
+      'America/St_Johns': 'Newfoundland · St. John’s',
+      'America/Halifax': 'Atlantic · Halifax',
+      'America/Toronto': 'Eastern (EST/EDT) · Toronto',
+      'America/Winnipeg': 'Central · Winnipeg',
+      'America/Regina': 'Saskatchewan · Regina',
+      'America/Edmonton': 'Mountain · Edmonton',
+      'America/Vancouver': 'Pacific · Vancouver',
+      'America/Whitehorse': 'Yukon · Whitehorse',
+      'America/Dawson_Creek': 'Northeast BC · Dawson Creek',
+      'America/Blanc-Sablon': 'Lower North Shore · Blanc-Sablon'
+    }},
+    au: { name: 'Australia', zones: {
+      'Australia/Sydney': 'Sydney, Melbourne, Canberra',
+      'Australia/Brisbane': 'Brisbane · Queensland',
+      'Australia/Adelaide': 'Adelaide · South Australia',
+      'Australia/Darwin': 'Darwin · Northern Territory',
+      'Australia/Perth': 'Perth · Western Australia',
+      'Australia/Hobart': 'Hobart · Tasmania',
+      'Australia/Broken_Hill': 'Broken Hill',
+      'Australia/Eucla': 'Eucla',
+      'Australia/Lord_Howe': 'Lord Howe Island'
+    }}
+  };
+  const aliases = {
+    'Australia/Melbourne': 'Australia/Sydney', 'Australia/Canberra': 'Australia/Sydney',
+    'Australia/Lindeman': 'Australia/Brisbane', 'America/Montreal': 'America/Toronto',
+    'America/Iqaluit': 'America/Toronto', 'America/Moncton': 'America/Halifax',
+    'America/Detroit': 'America/New_York', 'America/Indianapolis': 'America/New_York',
+    'America/Indiana/Indianapolis': 'America/New_York', 'America/Boise': 'America/Denver'
+  };
+  const device = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const localZone = aliases[device] || device;
+  const detected = Object.keys(markets).find(key => Object.hasOwn(markets[key].zones, localZone));
+  const region = document.documentElement.dataset.region;
+  const initialMarket = detected || (Object.hasOwn(markets, region) ? region : 'us');
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'demo';
+  dialog.id = 'demo-request';
+  dialog.setAttribute('aria-labelledby', 'demo-title');
+  dialog.innerHTML = `
+    <form class="demo__form" autocomplete="off">
+      <button class="demo__close" type="button" aria-label="Close demo request">×</button>
+      <header>
+        <p class="demo__tag">1:1 online lesson · 40 minutes</p>
+        <h2 class="demo__title" id="demo-title">Request a <em>free demo</em></h2>
+      </header>
+      <div class="demo__grid">
+        <label class="field"><span>Student’s first name</span>
+          <input name="student" maxlength="40" placeholder="First name or nickname" required pattern=".*\\S.*" title="Enter a first name or nickname.">
+        </label>
+        <label class="field"><span>Grade or year</span><select name="grade" required></select></label>
+        <fieldset class="demo__subjects field--full">
+          <legend>Subjects <small>Choose one or more</small></legend>
+          <div class="demo__choices">
+            ${['Math', 'Science', 'Physics', 'Chemistry', 'Biology'].map(subject =>
+              '<label><input type="checkbox" name="subject" value="' + subject + '"><span>' + subject + '</span></label>'
+            ).join('')}
+          </div>
+        </fieldset>
+        <label class="field"><span>Country</span><select name="country" required></select></label>
+        <label class="field"><span>Time zone</span><select name="zone" required></select></label>
+        <p class="demo__clock field--full" aria-live="polite"></p>
+        <label class="field"><span>Course or topic <i>Optional</i></span>
+          <input name="course" placeholder="e.g. AP Chemistry" maxlength="70">
+        </label>
+        <label class="field"><span>Preferred time <i>Optional</i></span>
+          <input name="when" placeholder="e.g. Tue after 5 pm" maxlength="60">
+        </label>
+      </div>
+      <button type="submit" class="btn btn--accent demo__submit">Continue to WhatsApp <span aria-hidden="true">→</span></button>
+      <p class="demo__note">Parents and guardians, continuing shares these details with WhatsApp. Review the message and tap Send to request your lesson.</p>
+    </form>`;
+  document.body.append(dialog);
+  const form = dialog.querySelector('form');
+  const { student, grade, country, zone, course, when } = form.elements;
+  const subjects = Array.from(form.querySelectorAll('[name="subject"]'));
+  const clock = form.querySelector('.demo__clock');
+  for (const [key, market] of Object.entries(markets)) country.add(new Option(market.name, key));
+
+  function showTime() {
+    if (!zone.value) {
+      clock.textContent = 'Choose the city or time zone that matches your local time.';
+      return;
+    }
+    try {
+      const now = new Intl.DateTimeFormat('en-US', {
+        timeZone: zone.value, weekday: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+      }).format(new Date());
+      clock.textContent = 'Local time now · ' + now;
+    } catch {
+      clock.textContent = zone.selectedOptions[0].text;
+    }
+  }
+
+  function setMarket() {
+    const key = country.value;
+    const year = key === 'uk' || key === 'au';
+    const level = year ? 'Year' : 'Grade';
+    const previous = grade.value;
+    grade.replaceChildren(new Option('Choose ' + level.toLowerCase(), ''));
+    for (let n = year ? 7 : 6; n <= (key === 'uk' ? 13 : 12); n++) grade.add(new Option(level + ' ' + n, level + ' ' + n));
+    if ([...grade.options].some(o => o.value === previous)) grade.value = previous;
+    subjects[0].nextElementSibling.textContent = year ? 'Maths' : 'Math';
+
+    zone.replaceChildren(new Option('Choose time zone', ''));
+    for (const [id, label] of Object.entries(markets[key].zones)) zone.add(new Option(label, id));
+    if (key === detected) zone.value = localZone;
+    else if (zone.options.length === 2) zone.selectedIndex = 1;
+    showTime();
+  }
+
+  function validateSubjects() {
+    subjects[0].setCustomValidity(subjects.some(s => s.checked) ? '' : 'Please choose at least one subject.');
+  }
+  country.addEventListener('change', setMarket);
+  zone.addEventListener('change', showTime);
+  subjects.forEach(s => s.addEventListener('change', validateSubjects));
+  let destination, timer, opener;
+  for (const link of triggers) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', dialog.id);
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      opener = link.closest('[data-menu]') ? document.querySelector('[data-menu-btn]') : link;
+      destination = new URL(link.href);
+      country.value = initialMarket;
+      setMarket();
+      const slug = location.pathname.split('/').filter(Boolean).pop() || '';
+      const match = slug.match(/^(ap|online)-(maths?|algebra|calculus|statistics|physics|chemistry|biology|science)-tutor$/);
+      if (match) {
+        const topic = match[2];
+        const target = /^(maths?|algebra|calculus|statistics)$/.test(topic) ? 'math' : topic;
+        subjects.find(s => s.value.toLowerCase() === target).checked = true;
+        if (match[1] === 'ap') course.value = 'AP ' + topic[0].toUpperCase() + topic.slice(1);
+      }
+      validateSubjects();
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      document.documentElement.classList.add('has-dialog');
+      timer = setInterval(showTime, 30000);
+    });
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const selected = subjects.filter(s => s.checked).map(s => s.nextElementSibling.textContent);
+    const message = [
+      "Hi Bohr Academy! I'd like to request a free 40-minute demo lesson.",
+      'Student: ' + student.value.trim(),
+      'Level: ' + grade.value,
+      'Subjects: ' + selected.join(', '),
+      course.value.trim() && 'Course or topic: ' + course.value.trim(),
+      'Country: ' + markets[country.value].name,
+      'Time zone: ' + zone.selectedOptions[0].text + ' (' + zone.value + ')',
+      when.value.trim() && 'Preferred local time: ' + when.value.trim()
+    ].filter(Boolean).join('\n');
+    destination.searchParams.set('text', message);
+    window.open(destination.href, '_blank', 'noopener,noreferrer');
+  });
+  dialog.querySelector('.demo__close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    clearInterval(timer);
+    document.documentElement.classList.remove('has-dialog');
+    form.reset();
+    destination = null;
+    opener?.focus({ preventScroll: true });
+  });
+})();
