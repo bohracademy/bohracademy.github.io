@@ -166,12 +166,12 @@ def header(region="us", targets=None):
 {links}
       </nav>
       {region_switch(region, targets)}
-      <a class="btn btn--ink btn--sm nav__cta" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">Book a free demo lesson</a>
+      <a class="btn btn--ink btn--sm nav__cta" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">Request a free demo lesson</a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-menu-btn><span></span><span></span></button>
     </div>
     <div class="mobile-menu" data-menu>
 {mlinks}
-      <a class="btn btn--accent" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">Book a free demo lesson</a>
+      <a class="btn btn--accent" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">Request a free demo lesson</a>
     </div>
   </header>"""
 
@@ -291,8 +291,8 @@ def landing(p, region="us"):
           <h1 class="display reveal">{p['h1']}</h1>
           <p class="lede reveal">{p['lede']}</p>
           <div class="hero__actions reveal">
-            <a class="btn btn--accent btn--lg" href="mailto:hello@bohracademy.com">
-              Email us
+            <a class="btn btn--accent btn--lg" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">
+              Request a free demo lesson
               <svg class="ico ico--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -380,9 +380,9 @@ def landing(p, region="us"):
 
 {footer(home, None if region == 'us' else region)}
 
-  <a class="wa-float" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20know%20more%20about%20tutoring." target="_blank" rel="noopener" aria-label="Parents: WhatsApp us">
+  <a class="wa-float" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20know%20more%20about%20tutoring." target="_blank" rel="noopener" aria-label="WhatsApp us">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
-    <span>Parents: WhatsApp us</span>
+    <span>WhatsApp us</span>
   </a>
 
 {WA_SYMBOL}
@@ -422,9 +422,9 @@ def shell(title, desc, url, image, schema, crumb, body):
 
 {footer('/')}
 
-  <a class="wa-float" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20know%20more%20about%20tutoring." target="_blank" rel="noopener" aria-label="Parents: WhatsApp us">
+  <a class="wa-float" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20know%20more%20about%20tutoring." target="_blank" rel="noopener" aria-label="WhatsApp us">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
-    <span>Parents: WhatsApp us</span>
+    <span>WhatsApp us</span>
   </a>
 
 {WA_SYMBOL}
@@ -591,9 +591,9 @@ def not_found():
   </main>
 {footer('/')}
 
-  <a class="wa-float" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20know%20more%20about%20tutoring." target="_blank" rel="noopener" aria-label="Parents: WhatsApp us">
+  <a class="wa-float" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20know%20more%20about%20tutoring." target="_blank" rel="noopener" aria-label="WhatsApp us">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
-    <span>Parents: WhatsApp us</span>
+    <span>WhatsApp us</span>
   </a>
 
 {WA_SYMBOL}
