@@ -141,6 +141,7 @@ def _footer(prefix, tag, meta, tutoring, resources, regions_row):
       <div class="footer__col">
         <p>Contact</p>
         <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>
+        <a href="https://wa.me/{WA}" target="_blank" rel="noopener">Chat on WhatsApp</a>
         <span>{meta}</span>
       </div>
     </div>
@@ -166,12 +167,12 @@ def header(region="us", targets=None):
 {links}
       </nav>
       {region_switch(region, targets)}
-      <a class="btn btn--ink btn--sm nav__cta" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">Request a free demo lesson</a>
+      <a class="btn btn--ink btn--sm nav__cta" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener"><span class="nav__long">Request a free demo</span><span class="nav__short">Free demo</span></a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-menu-btn><span></span><span></span></button>
     </div>
     <div class="mobile-menu" data-menu>
 {mlinks}
-      <a class="btn btn--accent" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">Request a free demo lesson</a>
+      <a class="btn btn--accent" href="https://wa.me/{WA}?text=Hi%20Bohr%20Academy%21%20I%27m%20a%20parent%20and%20I%27d%20like%20to%20book%20a%20free%2040-minute%20demo%20lesson." target="_blank" rel="noopener">Request a free demo</a>
     </div>
   </header>"""
 
@@ -226,6 +227,28 @@ def demo_url(topic=""):
     return f"https://wa.me/{WA}?text={quote(message + '.', safe='')}"
 
 
+def worked_example(p, demo):
+    if "example" not in p:
+        return ""
+    topic, title, problem, solution, follow_up, answer = map(html.escape, p["example"])
+    return f"""
+        <article class="sample" id="sample" aria-labelledby="sample-title">
+          <p class="kicker">Sample lesson · {topic}</p>
+          <h3 id="sample-title">{title}</h3>
+          <p>{problem}</p>
+          <details>
+            <summary>See the working</summary>
+            <p>{solution}</p>
+            <p><strong>Try it yourself</strong><br>{follow_up}</p>
+            <details>
+              <summary>Check your answer</summary>
+              <p>{answer}</p>
+            </details>
+          </details>
+          <a class="btn btn--ink" data-topic="{topic}" href="{demo}" target="_blank" rel="noopener">Try this in a free lesson</a>
+        </article>"""
+
+
 def landing(p, region="us"):
     home = REGIONS[region][0]
     url = SITE + path(region, p["slug"])
@@ -238,6 +261,8 @@ def landing(p, region="us"):
         word = "Years" if level.startswith("year") else "grades"
         country, audience = c["country"], f"{c['audience']} in {word} {facts[0]}"
         by = "year by year" if level.startswith("year") else "grade by grade"
+    if p["slug"] == "middle-school-math-science-tutor":
+        facts, audience = ("6–8", "Grades we teach"), "Students in grades 6–8"
     title = p["title"]
     ap = p["slug"] == "ap-tutor" or p in AP_COURSES
     topic = p["demo"] if p in AP_COURSES else ("AP math or science" if ap else "")
@@ -282,7 +307,7 @@ def landing(p, region="us"):
     if p["slug"] == "ap-tutor":
         paragraphs.append("We work with families in the US, UK, Canada and Australia. Tell us your time zone when you request a demo.")
     courses = [course for course in AP_COURSES if p["slug"] in ("ap-tutor", course["parent"], "high-school-math-science-tutor")]
-    if courses:
+    if courses and region in ("us", "ca"):
         links = " · ".join(f'<a class="link-under" href="/{c["slug"]}/">{c["nav"]}</a>' for c in courses)
         paragraphs.append(f"<strong>AP exam prep</strong><br>{links}")
     intro = "\n".join(f"          <p>{para}</p>" for para in paragraphs)
@@ -299,6 +324,7 @@ def landing(p, region="us"):
           </details>""" for i, (q, a) in enumerate(p["faq"]))
     related = "\n".join(f'          <a href="{path(r, o["slug"])}">{html.escape(o["nav"])}</a>' for o, r in region_list(region) if o is not p and (o not in AP_COURSES or ap))
 
+    sample_link = '\n            <a class="link-under" href="#sample">Try a sample problem</a>' if p.get("example") else ""
     page = f"""{head(title, p['desc'], url, img(p['img'], 1200, 630), schema, region=region, alternates=alt_links(group))}
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -315,14 +341,14 @@ def landing(p, region="us"):
           <p class="lede reveal">{p['lede']}</p>
           <div class="hero__actions reveal">
             <a class="btn btn--accent btn--lg" href="{demo}" target="_blank" rel="noopener">
-              Request a free demo lesson
+              Try a free 40-minute lesson
               <svg class="ico ico--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
+            </a>{sample_link}
           </div>
           <dl class="facts reveal">
             <div><dt>{facts[0]}</dt><dd>{facts[1]}</dd></div>
             <div><dt>1:1</dt><dd>Live online lessons</dd></div>
-            <div><dt>Top</dt><dd>IITs · IISERs · NITs · IISc</dd></div>
+            <div><dt>40 min</dt><dd>Free first lesson</dd></div>
           </dl>
         </div>
         <div class="lp-hero__media reveal">
@@ -341,7 +367,7 @@ def landing(p, region="us"):
         </header>
         <div class="prose reveal">
 {intro}
-        </div>
+        </div>{worked_example(p, demo)}
       </div>
     </section>
 
@@ -389,9 +415,9 @@ def landing(p, region="us"):
         <div class="cta__copy">
           <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__num">→</span> Start here</p>
           <h2 class="cta__title reveal">Try a free 40-minute lesson</h2>
-          <p class="cta__lede reveal">Tell us the course, a topic your child finds difficult and your time zone. Request a demo on WhatsApp or email <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
+          <p class="cta__lede reveal">Bring one question from class. Send your preferred time by WhatsApp or email. We’ll reply to confirm. Our email is <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
           <div class="cta__actions reveal">
-            <a class="btn btn--accent btn--lg" href="{demo_url()}" target="_blank" rel="noopener">Request a free demo lesson</a>
+            <a class="btn btn--accent btn--lg" href="{demo_url()}" target="_blank" rel="noopener">Request a free demo</a>
           </div>
         </div>
         <figure class="arch arch--cta reveal">
@@ -438,9 +464,9 @@ def shell(title, desc, url, image, schema, crumb, body):
         <div class="cta__copy">
           <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__num">→</span> Start here</p>
           <h2 class="cta__title reveal">Try a free 40-minute lesson</h2>
-          <p class="cta__lede reveal">Tell us the course, a topic your child finds difficult and your time zone. Request a demo on WhatsApp or email <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
+          <p class="cta__lede reveal">Bring one question from class. Send your preferred time by WhatsApp or email. We’ll reply to confirm. Our email is <a href="mailto:hello@bohracademy.com">hello@bohracademy.com</a>.</p>
           <div class="cta__actions reveal">
-            <a class="btn btn--accent btn--lg" href="{demo_url()}" target="_blank" rel="noopener">Request a free demo lesson</a>
+            <a class="btn btn--accent btn--lg" href="{demo_url()}" target="_blank" rel="noopener">Request a free demo</a>
           </div>
         </div>
         <figure class="arch arch--cta reveal">

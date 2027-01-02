@@ -167,10 +167,10 @@
         <h2 class="demo__title" id="demo-title">Request a <em>free demo</em></h2>
       </header>
       <div class="demo__grid">
-        <label class="field"><span>Student’s first name</span>
-          <input name="student" maxlength="40" placeholder="First name or nickname" required pattern=".*\\S.*" title="Enter a first name or nickname.">
-        </label>
         <label class="field"><span>Grade or year</span><select name="grade" required></select></label>
+        <label class="field"><span>Course or topic <i>Optional</i></span>
+          <input name="course" placeholder="e.g. AP Chemistry" maxlength="70">
+        </label>
         <fieldset class="demo__subjects field--full">
           <legend>Subjects <small>Choose one or more</small></legend>
           <div class="demo__choices">
@@ -182,19 +182,24 @@
         <label class="field"><span>Country</span><select name="country" required></select></label>
         <label class="field"><span>Time zone</span><select name="zone" required></select></label>
         <p class="demo__clock field--full" aria-live="polite"></p>
-        <label class="field"><span>Course or topic <i>Optional</i></span>
-          <input name="course" placeholder="e.g. AP Chemistry" maxlength="70">
-        </label>
-        <label class="field"><span>Preferred time <i>Optional</i></span>
+        <label class="field field--full"><span>Preferred time <i>Optional</i></span>
           <input name="when" placeholder="e.g. Tue after 5 pm" maxlength="60">
         </label>
       </div>
-      <button type="submit" class="btn btn--accent demo__submit">Continue to WhatsApp <span aria-hidden="true">→</span></button>
-      <p class="demo__note">Parents and guardians, continuing shares these details with WhatsApp. Review the message and tap Send to request your lesson.</p>
+      <div class="demo__actions">
+        <button type="submit" value="whatsapp" class="btn btn--accent demo__submit">Use WhatsApp</button>
+        <button type="submit" value="email" class="btn btn--ink demo__email">Use email</button>
+      </div>
+      <p class="demo__note">Review the draft and press Send in WhatsApp or your email app. We’ll reply to confirm a time.</p>
+      <div class="demo__fallback" hidden>
+        <label class="field"><span>App didn’t open? Copy this to hello@bohracademy.com</span>
+          <textarea readonly rows="6"></textarea>
+        </label>
+      </div>
     </form>`;
   document.body.append(dialog);
   const form = dialog.querySelector('form');
-  const { student, grade, country, zone, course, when } = form.elements;
+  const { grade, country, zone, course, when } = form.elements;
   const subjects = Array.from(form.querySelectorAll('[name="subject"]'));
   const clock = form.querySelector('.demo__clock');
   for (const [key, market] of Object.entries(markets)) country.add(new Option(market.name, key));
@@ -237,6 +242,13 @@
   country.addEventListener('change', setMarket);
   zone.addEventListener('change', showTime);
   subjects.forEach(s => s.addEventListener('change', validateSubjects));
+  const fallback = form.querySelector('.demo__fallback');
+  const draft = fallback.querySelector('textarea');
+  function clearDraft() {
+    draft.value = '';
+    fallback.hidden = true;
+  }
+  form.addEventListener('input', clearDraft);
   let destination, timer, opener;
   for (const link of triggers) {
     link.setAttribute('aria-haspopup', 'dialog');
@@ -253,7 +265,13 @@
         const topic = match[2];
         const target = /^(maths?|algebra|calculus|statistics)$/.test(topic) ? 'math' : topic;
         subjects.find(s => s.value.toLowerCase() === target).checked = true;
+        if (topic === 'algebra' || topic === 'calculus') course.value = topic[0].toUpperCase() + topic.slice(1);
         if (match[1] === 'ap') course.value = 'AP ' + topic[0].toUpperCase() + topic.slice(1);
+      }
+      if (link.dataset.topic) {
+        course.value = link.dataset.topic;
+        if (slug === 'middle-school-math-science-tutor') subjects.find(s => s.value === 'Science').checked = true;
+        if (slug === 'ap-tutor') subjects.find(s => s.value === 'Chemistry').checked = true;
       }
       validateSubjects();
       dialog.showModal();
@@ -267,16 +285,23 @@
     const selected = subjects.filter(s => s.checked).map(s => s.nextElementSibling.textContent);
     const message = [
       "Hi Bohr Academy! I'd like to request a free 40-minute demo lesson.",
-      'Student: ' + student.value.trim(),
       'Level: ' + grade.value,
       'Subjects: ' + selected.join(', '),
       course.value.trim() && 'Course or topic: ' + course.value.trim(),
       'Country: ' + markets[country.value].name,
       'Time zone: ' + zone.selectedOptions[0].text + ' (' + zone.value + ')',
-      when.value.trim() && 'Preferred local time: ' + when.value.trim()
+      when.value.trim() && 'Preferred local time: ' + when.value.trim(),
+      'Lesson page: ' + location.pathname
     ].filter(Boolean).join('\n');
-    destination.searchParams.set('text', message);
-    window.open(destination.href, '_blank', 'noopener,noreferrer');
+    draft.value = message;
+    fallback.hidden = false;
+    if (event.submitter?.value === 'email') {
+      const subject = encodeURIComponent('Free 40-minute demo request');
+      location.href = 'mailto:hello@bohracademy.com?subject=' + subject + '&body=' + encodeURIComponent(message);
+    } else {
+      destination.searchParams.set('text', message);
+      window.open(destination.href, '_blank', 'noopener,noreferrer');
+    }
   });
   dialog.querySelector('.demo__close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
@@ -285,6 +310,7 @@
   dialog.addEventListener('close', () => {
     clearInterval(timer);
     document.documentElement.classList.remove('has-dialog');
+    clearDraft();
     form.reset();
     destination = null;
     opener?.focus({ preventScroll: true });
